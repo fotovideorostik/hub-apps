@@ -2,18 +2,18 @@
 <html lang="es" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0c0b0a" id="metaThemeColor" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="metaThemeColor" name="theme-color" content="#0c0b0a" />
   <title>Hub Apps • Mis Herramientas</title>
   <link rel="manifest" href="manifest.json" />
 
   <!-- Icono de pestaña (Favicon): Wireframe 3D de forma geométrica (Cubo isométrico) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff9633'/%3E%3Cstop offset='100%25' stop-color='%23ff7b00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23151311' stroke='%23292522' stroke-width='2'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Aristas traseras ocultas (wireframe) --%3E%3Cpath d='M32 13v20M32 33L16 42M32 33l16 9' stroke='%23ff7b00' stroke-opacity='0.38' stroke-width='2' stroke-dasharray='3 3'/%3E%3C!-- Contorno hexagonal exterior --%3E%3Cpolygon points='32,13 48,22 48,42 32,51 16,42 16,22' stroke='url(%23g)' stroke-width='2.8'/%3E%3C!-- Aristas frontales --%3E%3Cpath d='M16 22l16 9 16-9M32 31v20' stroke='%23f7f5f2' stroke-width='2.4'/%3E%3C!-- Vértices destacados --%3E%3Ccircle cx='32' cy='13' r='2.2' fill='%23ff9633'/%3E%3Ccircle cx='48' cy='22' r='2.2' fill='%23ff9633'/%3E%3Ccircle cx='48' cy='42' r='2.2' fill='%23ff9633'/%3E%3Ccircle cx='32' cy='51' r='2.2' fill='%23ff9633'/%3E%3Ccircle cx='16' cy='42' r='2.2' fill='%23ff9633'/%3E%3Ccircle cx='16' cy='22' r='2.2' fill='%23ff9633'/%3E%3Ccircle cx='32' cy='31' r='2.5' fill='%23ff7b00'/%3E%3C/g%3E%3C/svg%3E" />
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff9633'/%3E%3Cstop offset='100%25' stop-color='%23ff7b00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23151311' stroke='%23292522' stroke-width='2'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 13v20M32 33L16 42M32 33l16 9' stroke='%23ff7b00' stroke-opacity='0.38' stroke-width='2' stroke-dasharray='3 3'/%3E%3Cpolygon points='32,13 48,22 48,42 32,51 16,42 16,22' stroke='url(%23g)' stroke-width='2.8'/%3E%3Cpath d='M16 22l16 9 16-9M32 31v20' stroke='%23f7f5f2' stroke-width='2.4'/%3E%3Ccircle cx='32' cy='13' r='2.2' fill='%23ff9633'/%3E%3Ccircle cx='48' cy='22' r='2.2' fill='%23ff9633'/%3E%3Ccircle cx='48' cy='42' r='2.2' fill='%23ff9633'/%3E%3Ccircle cx='32' cy='51' r='2.2' fill='%23ff9633'/%3E%3Ccircle cx='16' cy='42' r='2.2' fill='%23ff9633'/%3E%3Ccircle cx='16' cy='22' r='2.2' fill='%23ff9633'/%3E%3Ccircle cx='32' cy='31' r='2.5' fill='%23ff7b00'/%3E%3C/g%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Suprimir aviso de desarrollo de Tailwind CDN en producción -->
   <script>
@@ -36,21 +36,10 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            sans: ['Montserrat', 'system-ui', 'sans-serif'],
+            montserrat: ['Montserrat', 'system-ui', 'sans-serif'],
           },
           colors: {
-            accent: {
-              50: '#fff7ed',
-              100: '#ffedd5',
-              200: '#fed7aa',
-              300: '#fdba74',
-              400: '#ff9633',
-              500: '#ff7b00',
-              600: '#e06800',
-              700: '#b85000',
-              800: '#923f04',
-              900: '#78350a',
-            },
             studio: {
               lightBg: '#f7f5f2',
               lightCard: '#ffffff',
@@ -71,6 +60,62 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
+    :root {
+      --accent: #ff7b00;
+      --accent-hover: #ff8e24;
+      --accent-text-light: #c95d00;
+      --accent-text-dark: #ff9633;
+      --accent-contrast: #0c0b0a;
+      --accent-rgb: 255, 123, 0;
+    }
+
+    /* Clases dinámicas vinculadas al color de acento seleccionado */
+    .accent-bg {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+    .accent-bg:hover {
+      background-color: var(--accent-hover);
+    }
+    .accent-shadow {
+      box-shadow: 0 8px 20px -4px rgba(var(--accent-rgb), 0.32);
+    }
+    .accent-text {
+      color: var(--accent);
+    }
+    .accent-text-adaptive {
+      color: var(--accent-text-light);
+    }
+    html.dark .accent-text-adaptive {
+      color: var(--accent-text-dark);
+    }
+    .accent-soft-bg {
+      background-color: rgba(var(--accent-rgb), 0.14);
+    }
+    .accent-soft-border {
+      border-color: rgba(var(--accent-rgb), 0.34);
+    }
+    .accent-banner-bg {
+      background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.16) 0%, rgba(var(--accent-rgb), 0.08) 60%, rgba(var(--accent-rgb), 0.03) 100%);
+    }
+    .accent-card-hover:hover {
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px -6px rgba(var(--accent-rgb), 0.16);
+    }
+    .accent-focus:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.35);
+    }
+    .accent-dot {
+      background-color: var(--accent);
+    }
+    .accent-logo-box {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+      color: var(--accent-contrast);
+      box-shadow: 0 8px 20px -4px rgba(var(--accent-rgb), 0.35);
+    }
+
     /* Scrollbar personalizado estilo Studio */
     ::-webkit-scrollbar {
       width: 8px;
@@ -80,27 +125,33 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(255, 123, 0, 0.28);
+      background: rgba(var(--accent-rgb), 0.32);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 123, 0, 0.55);
+      background: rgba(var(--accent-rgb), 0.58);
     }
 
     * {
+      font-family: 'Montserrat', system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background-color: rgba(var(--accent-rgb), 0.25);
+      color: var(--accent);
     }
 
     /* Animaciones en modo edición */
     body.edit-mode .app-card {
-      animation: studioWiggle 0.35s infinite alternate ease-in-out;
+      animation: studioWiggle 0.38s infinite alternate ease-in-out;
       border-style: dashed;
-      border-color: rgba(255, 123, 0, 0.55);
+      border-color: rgba(var(--accent-rgb), 0.65);
     }
 
     @keyframes studioWiggle {
-      0% { transform: rotate(-0.8deg); }
-      100% { transform: rotate(0.8deg); }
+      0% { transform: rotate(-0.7deg); }
+      100% { transform: rotate(0.7deg); }
     }
 
     @keyframes popIn {
@@ -108,12 +159,12 @@
       100% { transform: scale(1); }
     }
 
-    .delete-badge {
+    .card-action-badge {
       animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
   </style>
 </head>
-<body class="bg-studio-lightBg text-stone-900 dark:bg-studio-darkBg dark:text-stone-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200 selection:bg-[#ff7b00]/25 selection:text-[#ff7b00] pb-24">
+<body class="bg-studio-lightBg text-stone-900 dark:bg-studio-darkBg dark:text-stone-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200 pb-24">
 
   <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
   <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-[#0c0b0a]/85 border-b border-studio-lightBorder dark:border-studio-darkBorder">
@@ -122,7 +173,7 @@
 
         <!-- Marca y Logo con Wireframe 3D -->
         <div id="headerBrand" class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff7b00] via-[#ff922b] to-[#d95d00] flex items-center justify-center text-stone-950 shadow-lg shadow-[#ff7b00]/25 shrink-0">
+          <div class="w-10 h-10 rounded-xl accent-logo-box flex items-center justify-center shrink-0 transition-all">
             <!-- Icono SVG Wireframe 3D -->
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 2v9M12 11L4 15.5M12 11l8 4.5" stroke-opacity="0.35" stroke-dasharray="2 2" />
@@ -132,14 +183,14 @@
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <h1 class="text-sm sm:text-base lg:text-lg font-extrabold tracking-tight truncate">
-                Hub <span class="text-[#ff7b00]">Apps</span>
+              <h1 id="headerTitleDisplay" class="text-sm sm:text-base lg:text-lg font-extrabold tracking-tight truncate">
+                Hub <span class="accent-text">Apps</span>
               </h1>
-              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#ff7b00]/15 text-[#c95d00] dark:text-[#ff9633] border border-[#ff7b00]/30 shrink-0">
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider accent-soft-bg accent-text-adaptive border accent-soft-border shrink-0">
                 GitHub Pages
               </span>
             </div>
-            <p class="text-[11px] text-stone-500 dark:text-stone-400 hidden sm:block truncate">
+            <p id="headerSubtitleDisplay" class="text-[11px] text-stone-500 dark:text-stone-400 hidden sm:block truncate">
               fotovideorostik.github.io/hub-apps • Lanzador centralizado
             </p>
           </div>
@@ -148,10 +199,18 @@
         <!-- Controles Globales (Una sola línea adaptativa) -->
         <div id="headerActions" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
 
-          <!-- Botón Modo Edición (Eliminar / Organizar) -->
+          <!-- Botón Personalizar (Títulos, Subtítulos y Color de Acento) -->
+          <button id="btnOpenCustomizeModal" type="button"
+            class="flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold border whitespace-nowrap shrink-0 transition-all bg-stone-100 hover:bg-stone-200 dark:bg-studio-darkCard dark:hover:bg-stone-800 border-studio-lightBorder dark:border-studio-darkBorder text-stone-700 dark:text-stone-200"
+            title="Editar títulos, subtítulos y color de acento">
+            <i data-lucide="palette" class="w-4 h-4 accent-text shrink-0"></i>
+            <span class="btn-label hidden md:inline">Personalizar</span>
+          </button>
+
+          <!-- Botón Modo Edición (Editar / Eliminar Accesos) -->
           <button id="btnEditMode" type="button"
             class="flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold border whitespace-nowrap shrink-0 transition-all bg-stone-100 hover:bg-stone-200 dark:bg-studio-darkCard dark:hover:bg-stone-800 border-studio-lightBorder dark:border-studio-darkBorder text-stone-700 dark:text-stone-200"
-            title="Activar modo edición para eliminar herramientas">
+            title="Editar o eliminar accesos de aplicaciones">
             <i data-lucide="pencil" class="w-4 h-4 shrink-0"></i>
             <span id="editModeLabel" class="btn-label hidden sm:inline">Editar</span>
           </button>
@@ -160,11 +219,11 @@
           <button id="btnOpenGithubModal" type="button"
             class="flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold border whitespace-nowrap shrink-0 transition-all bg-stone-100 hover:bg-stone-200 dark:bg-studio-darkCard dark:hover:bg-stone-800 border-studio-lightBorder dark:border-studio-darkBorder"
             title="Configurar Personal Access Token (PAT) de GitHub">
-            <span id="ghStatusDot" class="w-2 h-2 rounded-full bg-[#ff7b00] animate-pulse shrink-0"></span>
+            <span id="ghStatusDot" class="w-2 h-2 rounded-full accent-dot animate-pulse shrink-0"></span>
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
             </svg>
-            <span id="ghStatusText" class="btn-label hidden md:inline">GitHub</span>
+            <span id="ghStatusText" class="btn-label hidden lg:inline">GitHub</span>
           </button>
 
           <!-- Botón Sincronizar Manualmente -->
@@ -176,7 +235,7 @@
 
           <!-- Botón Añadir Nueva WebApp (Desktop/Tablet) -->
           <button id="btnHeaderAddApp" type="button"
-            class="hidden sm:flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-stone-950 bg-[#ff7b00] hover:bg-[#ff8e24] active:scale-[0.98] shadow-md shadow-[#ff7b00]/25 whitespace-nowrap shrink-0 transition-all"
+            class="hidden sm:flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold accent-bg active:scale-[0.98] accent-shadow whitespace-nowrap shrink-0 transition-all"
             title="Añadir nueva WebApp">
             <i data-lucide="plus" class="w-4 h-4 stroke-[2.5] shrink-0"></i>
             <span class="btn-label">Añadir App</span>
@@ -186,7 +245,7 @@
           <button id="btnToggleTheme" type="button"
             class="p-2.5 rounded-xl text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder whitespace-nowrap shrink-0 transition-all"
             title="Cambiar tema claro/oscuro">
-            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-[#ff9633] shrink-0"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block accent-text shrink-0"></i>
             <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-stone-700 shrink-0"></i>
           </button>
         </div>
@@ -198,21 +257,21 @@
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
     <!-- Banner de Configuración si falta el PAT de GitHub -->
-    <div id="setupBanner" class="p-4 rounded-2xl bg-gradient-to-r from-[#ff7b00]/15 via-[#ff922b]/10 to-amber-500/5 border border-[#ff7b00]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div id="setupBanner" class="p-4 rounded-2xl accent-banner-bg border accent-soft-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div class="flex items-start gap-3">
-        <div class="p-2.5 rounded-xl bg-[#ff7b00]/20 text-[#d96200] dark:text-[#ff7b00] shrink-0 mt-0.5">
+        <div class="p-2.5 rounded-xl accent-soft-bg accent-text shrink-0 mt-0.5">
           <i data-lucide="key-round" class="w-5 h-5"></i>
         </div>
         <div>
           <h2 class="text-sm font-bold text-stone-900 dark:text-white">
-            Conecta tu llave PAT para guardar apps en <code class="text-[#c95d00] dark:text-[#ff7b00]">fotovideorostik/hub-apps</code>
+            Conecta tu llave PAT para guardar apps en <code class="accent-text-adaptive">fotovideorostik/hub-apps</code>
           </h2>
           <p class="text-xs text-stone-600 dark:text-stone-300 mt-0.5">
-            El repositorio está preconfigurado. Introduce tu <strong>Personal Access Token (PAT)</strong> para añadir o quitar herramientas en <code class="px-1.5 py-0.5 rounded bg-stone-200/80 dark:bg-stone-800 font-mono">apps.json</code> sin editar el HTML.
+            El repositorio está preconfigurado. Introduce tu <strong>Personal Access Token (PAT)</strong> para añadir, editar o quitar herramientas en <code class="px-1.5 py-0.5 rounded bg-stone-200/80 dark:bg-stone-800 font-mono">apps.json</code> sin editar el HTML.
           </p>
         </div>
       </div>
-      <button onclick="openGithubModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#ff7b00] hover:bg-[#ff8e24] text-stone-950 shrink-0 shadow-sm transition-all">
+      <button onclick="openGithubModal()" class="px-4 py-2 rounded-xl text-xs font-bold accent-bg shrink-0 shadow-sm transition-all">
         Introducir PAT
       </button>
     </div>
@@ -222,12 +281,12 @@
       <div class="relative flex-1">
         <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
         <input id="searchInput" type="text" placeholder="Buscar herramienta por nombre o URL..."
-          class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-studio-lightWell/60 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder focus:outline-none focus:ring-2 focus:ring-[#ff7b00] transition-all" />
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-studio-lightWell/60 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder accent-focus transition-all" />
       </div>
 
       <div class="flex items-center justify-between sm:justify-end gap-2.5">
         <div id="syncBadgePill" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-studio-lightWell/70 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder text-stone-600 dark:text-stone-300">
-          <span id="syncSubDot" class="w-2 h-2 rounded-full bg-[#ff7b00]"></span>
+          <span id="syncSubDot" class="w-2 h-2 rounded-full accent-dot"></span>
           <span id="syncSubText">Modo lectura</span>
         </div>
         <div id="appCountBadge" class="text-xs font-semibold px-3 py-2 rounded-xl bg-stone-200/75 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder text-stone-700 dark:text-stone-300 tabular-nums">
@@ -236,14 +295,21 @@
       </div>
     </section>
 
-    <!-- Cabecera de Sección -->
-    <div class="flex items-center justify-between">
-      <div>
-        <h2 class="text-lg font-extrabold tracking-tight text-stone-900 dark:text-white">Mis Herramientas</h2>
-        <p class="text-xs text-stone-500 dark:text-stone-400">Acceso rápido a tus aplicaciones web desplegadas en GitHub Pages.</p>
+    <!-- Cabecera de Sección (Editable desde Personalizar) -->
+    <div class="flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h2 id="sectionTitleDisplay" class="text-lg font-extrabold tracking-tight text-stone-900 dark:text-white truncate">Mis Herramientas</h2>
+          <button type="button" onclick="openCustomizeModal()"
+            class="p-1 rounded-lg text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-all"
+            title="Editar títulos, subtítulos y color de acento">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <p id="sectionSubtitleDisplay" class="text-xs text-stone-500 dark:text-stone-400 truncate">Acceso rápido a tus aplicaciones web desplegadas en GitHub Pages.</p>
       </div>
       <button id="btnExitEditInline" type="button" onclick="toggleEditMode(false)"
-        class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 transition-all">
+        class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold accent-soft-bg accent-text-adaptive border accent-soft-border transition-all shrink-0">
         <i data-lucide="check" class="w-3.5 h-3.5"></i>
         <span>Listo</span>
       </button>
@@ -256,18 +322,18 @@
 
     <!-- Estado Vacío -->
     <div id="emptyState" class="hidden py-14 px-4 text-center rounded-3xl bg-studio-lightCard dark:bg-studio-darkCard/70 border border-dashed border-studio-lightBorder dark:border-studio-darkBorder">
-      <div class="w-14 h-14 rounded-2xl bg-[#ff7b00]/15 text-[#ff7b00] flex items-center justify-center mx-auto mb-3">
+      <div class="w-14 h-14 rounded-2xl accent-soft-bg accent-text flex items-center justify-center mx-auto mb-3">
         <i data-lucide="layout-grid" class="w-7 h-7"></i>
       </div>
       <h3 class="text-base font-bold text-stone-900 dark:text-white">No se encontraron herramientas</h3>
       <p id="emptyStateDesc" class="text-xs text-stone-500 dark:text-stone-400 max-w-sm mx-auto mt-1">
-        Añade tu primera WebApp pulsando el botón naranja o limpia el filtro de búsqueda.
+        Añade tu primera WebApp pulsando el botón destacado o limpia el filtro de búsqueda.
       </p>
       <div class="mt-5 flex justify-center gap-2.5">
         <button id="btnClearSearch" type="button" onclick="clearSearch()" class="hidden px-4 py-2 rounded-xl text-xs font-semibold bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-200 transition-all">
           Limpiar búsqueda
         </button>
-        <button type="button" onclick="triggerAddAppModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#ff7b00] hover:bg-[#ff8e24] text-stone-950 shadow-sm transition-all">
+        <button type="button" onclick="triggerAddAppModal()" class="px-4 py-2 rounded-xl text-xs font-bold accent-bg shadow-sm transition-all">
           + Añadir WebApp
         </button>
       </div>
@@ -277,24 +343,24 @@
 
   <!-- BOTÓN FLOTANTE (FAB) MÓVIL PARA AÑADIR APP -->
   <button id="fabAddApp" type="button" onclick="triggerAddAppModal()"
-    class="sm:hidden fixed bottom-6 right-5 z-40 w-14 h-14 rounded-2xl bg-[#ff7b00] hover:bg-[#ff8e24] active:scale-95 text-stone-950 shadow-xl shadow-[#ff7b00]/35 flex items-center justify-center transition-all"
+    class="sm:hidden fixed bottom-6 right-5 z-40 w-14 h-14 rounded-2xl accent-bg active:scale-95 accent-shadow flex items-center justify-center transition-all"
     title="Añadir nueva WebApp" aria-label="Añadir nueva WebApp">
     <i data-lucide="plus" class="w-7 h-7 stroke-[2.5]"></i>
   </button>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: AÑADIR NUEVA HERRAMIENTA (WEBAPP)                            -->
+  <!-- MODAL 1: AÑADIR O EDITAR HERRAMIENTA (WEBAPP)                         -->
   <!-- ===================================================================== -->
   <div id="addAppModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="p-2 rounded-xl bg-[#ff7b00]/15 text-[#ff7b00]">
+          <div class="p-2 rounded-xl accent-soft-bg accent-text">
             <i data-lucide="app-window" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="text-base font-bold">Nueva Herramienta</h3>
-            <p class="text-xs text-stone-500 dark:text-stone-400">Se guardará automáticamente en <code class="font-mono">apps.json</code></p>
+            <h3 id="appModalTitle" class="text-base font-bold">Nueva Herramienta</h3>
+            <p id="appModalSubtitle" class="text-xs text-stone-500 dark:text-stone-400">Se guardará automáticamente en <code class="font-mono">apps.json</code></p>
           </div>
         </div>
         <button onclick="closeModal('addAppModal')" class="p-2 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-400">
@@ -306,26 +372,31 @@
         <div>
           <label for="inputAppName" class="block text-xs font-semibold mb-1.5">Nombre de la App</label>
           <input id="inputAppName" type="text" required placeholder="Ej. Análisis Reels"
-            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-[#ff7b00] focus:outline-none" />
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder accent-focus" />
         </div>
 
         <div>
           <label for="inputAppUrl" class="block text-xs font-semibold mb-1.5">URL de destino</label>
           <input id="inputAppUrl" type="url" required placeholder="https://fotovideorostik.github.io/..."
-            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-[#ff7b00] focus:outline-none" />
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder accent-focus" />
         </div>
 
         <div>
           <label for="inputAppIcon" class="block text-xs font-semibold mb-1.5">Icono (Emoji)</label>
-          <div class="flex items-center gap-2">
+          <div class="flex items-start gap-2.5">
             <input id="inputAppIcon" type="text" required maxlength="4" placeholder="🚀"
-              class="w-20 text-center text-xl px-3 py-2 rounded-xl bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-[#ff7b00] focus:outline-none" />
+              class="w-16 h-12 text-center text-2xl px-2 py-2 rounded-xl bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder accent-focus shrink-0" />
             <div class="flex flex-wrap gap-1.5 flex-1">
-              <button type="button" onclick="pickEmoji('🎬')" class="p-2 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:border-[#ff7b00] border border-transparent text-base">🎬</button>
-              <button type="button" onclick="pickEmoji('🛠️')" class="p-2 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:border-[#ff7b00] border border-transparent text-base">🛠️</button>
-              <button type="button" onclick="pickEmoji('📊')" class="p-2 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:border-[#ff7b00] border border-transparent text-base">📊</button>
-              <button type="button" onclick="pickEmoji('📷')" class="p-2 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:border-[#ff7b00] border border-transparent text-base">📷</button>
-              <button type="button" onclick="pickEmoji('⚡')" class="p-2 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:border-[#ff7b00] border border-transparent text-base">⚡</button>
+              <button type="button" onclick="pickEmoji('🎬')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">🎬</button>
+              <button type="button" onclick="pickEmoji('🛠️')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">🛠️</button>
+              <button type="button" onclick="pickEmoji('📊')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">📊</button>
+              <button type="button" onclick="pickEmoji('📷')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">📷</button>
+              <button type="button" onclick="pickEmoji('⚡')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">⚡</button>
+              <button type="button" onclick="pickEmoji('🌳')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">🌳</button>
+              <button type="button" onclick="pickEmoji('🎲')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">🎲</button>
+              <button type="button" onclick="pickEmoji('🍎')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">🍎</button>
+              <button type="button" onclick="pickEmoji('📅')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">📅</button>
+              <button type="button" onclick="pickEmoji('🚀')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">🚀</button>
             </div>
           </div>
         </div>
@@ -334,7 +405,7 @@
           <button type="button" onclick="closeModal('addAppModal')" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 transition-all">
             Cancelar
           </button>
-          <button type="submit" id="btnSaveApp" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#ff7b00] hover:bg-[#ff8e24] text-stone-950 shadow-md transition-all flex items-center gap-1.5">
+          <button type="submit" id="btnSaveApp" class="px-5 py-2.5 rounded-xl text-xs font-bold accent-bg shadow-md transition-all flex items-center gap-1.5">
             <i data-lucide="save" class="w-4 h-4"></i>
             <span>Guardar en GitHub</span>
           </button>
@@ -344,13 +415,89 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: CONFIGURACIÓN DE GITHUB Y PAT                                -->
+  <!-- MODAL 2: PERSONALIZAR TÍTULOS, SUBTÍTULOS Y COLOR DE ACENTO           -->
+  <!-- ===================================================================== -->
+  <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 rounded-xl accent-soft-bg accent-text">
+            <i data-lucide="palette" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold">Personalizar Apariencia</h3>
+            <p class="text-xs text-stone-500 dark:text-stone-400">Edita los textos principales y elige el color de acento</p>
+          </div>
+        </div>
+        <button onclick="closeModal('customizeModal')" class="p-2 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-400">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="formCustomize" class="space-y-4">
+        <!-- Selector de Color de Acento (10 opciones) -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="block text-xs font-semibold">Color de Acento</label>
+            <span id="selectedAccentName" class="text-xs font-bold accent-text-adaptive">Naranja Studio</span>
+          </div>
+          <div id="accentSwatchesGrid" class="grid grid-cols-5 gap-2.5 p-3 rounded-2xl bg-studio-lightWell/60 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder">
+            <!-- Swatches renderizados por JS -->
+          </div>
+        </div>
+
+        <!-- Textos de Cabecera -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inputHeaderTitle" class="block text-xs font-semibold mb-1.5">Título de Cabecera</label>
+            <input id="inputHeaderTitle" type="text" required maxlength="40" placeholder="Hub Apps"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder accent-focus" />
+          </div>
+          <div>
+            <label for="inputSectionTitle" class="block text-xs font-semibold mb-1.5">Título de Sección</label>
+            <input id="inputSectionTitle" type="text" required maxlength="45" placeholder="Mis Herramientas"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder accent-focus" />
+          </div>
+        </div>
+
+        <div>
+          <label for="inputHeaderSubtitle" class="block text-xs font-semibold mb-1.5">Subtítulo de Cabecera</label>
+          <input id="inputHeaderSubtitle" type="text" maxlength="90" placeholder="fotovideorostik.github.io/hub-apps • Lanzador centralizado"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder accent-focus" />
+        </div>
+
+        <div>
+          <label for="inputSectionSubtitle" class="block text-xs font-semibold mb-1.5">Subtítulo de Sección</label>
+          <input id="inputSectionSubtitle" type="text" maxlength="110" placeholder="Acceso rápido a tus aplicaciones web desplegadas en GitHub Pages."
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder accent-focus" />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button type="button" onclick="resetCustomizationDefaults()" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-all">
+            Restaurar defecto
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeModal('customizeModal')" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 transition-all">
+              Cancelar
+            </button>
+            <button type="submit" id="btnSaveCustomization" class="px-5 py-2.5 rounded-xl text-xs font-bold accent-bg shadow-md transition-all flex items-center gap-1.5">
+              <i data-lucide="check" class="w-4 h-4 stroke-[2.5]"></i>
+              <span>Aplicar y Guardar</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: CONFIGURACIÓN DE GITHUB Y PAT                                -->
   <!-- ===================================================================== -->
   <div id="githubModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="p-2 rounded-xl bg-[#ff7b00]/15 text-[#ff7b00]">
+          <div class="p-2 rounded-xl accent-soft-bg accent-text">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
             </svg>
@@ -379,14 +526,14 @@
       <!-- Guía rápida para PAT -->
       <div class="p-3.5 rounded-2xl bg-studio-lightWell/70 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder text-xs text-stone-600 dark:text-stone-300 space-y-1.5">
         <p class="font-semibold text-stone-900 dark:text-white flex items-center gap-1.5">
-          <i data-lucide="info" class="w-4 h-4 text-[#ff7b00]"></i> Permisos necesarios del Token (PAT)
+          <i data-lucide="info" class="w-4 h-4 accent-text"></i> Permisos necesarios del Token (PAT)
         </p>
         <ul class="list-disc pl-4 space-y-1 text-[11px] leading-relaxed">
           <li><strong>Fine-grained PAT:</strong> Selecciona el repositorio <code class="font-mono">hub-apps</code> y activa <strong>Contents: Read and write</strong>.</li>
           <li><strong>Classic PAT:</strong> Marca el permiso <code class="font-mono">repo</code>.</li>
         </ul>
         <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center gap-1 text-[11px] font-bold text-[#c95d00] dark:text-[#ff7b00] hover:underline pt-0.5">
+          class="inline-flex items-center gap-1 text-[11px] font-bold accent-text-adaptive hover:underline pt-0.5">
           <span>Crear o gestionar Tokens en GitHub</span>
           <i data-lucide="external-link" class="w-3 h-3"></i>
         </a>
@@ -397,12 +544,12 @@
           <div>
             <label for="ghOwner" class="block text-xs font-semibold mb-1.5">Usuario / Organización</label>
             <input id="ghOwner" type="text" required value="fotovideorostik"
-              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-[#ff7b00] focus:outline-none" />
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder accent-focus" />
           </div>
           <div>
             <label for="ghRepo" class="block text-xs font-semibold mb-1.5">Repositorio</label>
             <input id="ghRepo" type="text" required value="hub-apps"
-              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-[#ff7b00] focus:outline-none" />
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder accent-focus" />
           </div>
         </div>
 
@@ -410,19 +557,19 @@
           <div>
             <label for="ghBranch" class="block text-xs font-semibold mb-1.5">Rama (Branch)</label>
             <input id="ghBranch" type="text" required value="main"
-              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-[#ff7b00] focus:outline-none" />
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder accent-focus" />
           </div>
           <div>
             <label for="ghPath" class="block text-xs font-semibold mb-1.5">Archivo JSON</label>
             <input id="ghPath" type="text" required value="apps.json"
-              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-[#ff7b00] focus:outline-none" />
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder accent-focus" />
           </div>
         </div>
 
         <div>
           <label for="ghToken" class="block text-xs font-semibold mb-1.5">Personal Access Token (PAT)</label>
           <input id="ghToken" type="password" required placeholder="ghp_xxxxxxxxxxxxxxxxxxxx o github_pat_..."
-            class="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-[#ff7b00] focus:outline-none" />
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder accent-focus" />
           <p class="text-[11px] text-stone-500 mt-1">Se guarda exclusivamente en el <code class="font-mono">localStorage</code> de este navegador.</p>
         </div>
 
@@ -434,7 +581,7 @@
             <button type="button" onclick="closeModal('githubModal')" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 transition-all">
               Cancelar
             </button>
-            <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#ff7b00] hover:bg-[#ff8e24] text-stone-950 shadow-md transition-all">
+            <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold accent-bg shadow-md transition-all">
               Conectar y Sincronizar
             </button>
           </div>
@@ -444,7 +591,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 3: DIÁLOGO DE CONFIRMACIÓN PERSONALIZADO (SIN confirm() NATIVO) -->
+  <!-- MODAL 4: DIÁLOGO DE CONFIRMACIÓN PERSONALIZADO (SIN confirm() NATIVO) -->
   <!-- ===================================================================== -->
   <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
@@ -452,7 +599,7 @@
         <div class="p-2.5 rounded-xl bg-rose-500/15 text-rose-500">
           <i data-lucide="alert-triangle" class="w-5 h-5"></i>
         </div>
-        <h3 id="confirmTitle" class="text-base font-bold">¿Eliminar herramienta?</h3>
+        <h3 id="confirmTitle" class="text-base font-bold">¿Confirmar eliminación?</h3>
       </div>
       <p id="confirmMessage" class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed"></p>
       <div class="flex justify-end gap-2 pt-2">
@@ -470,13 +617,10 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- ===================================================================== -->
-  <!-- LÓGICA DE APLICACIÓN (PERSISTENCIA GITHUB API + UI ESTUDIO)           -->
+  <!-- LÓGICA DE APLICACIÓN (GITHUB API + PERSISTENCIA + PERSONALIZACIÓN)    -->
   <!-- ===================================================================== -->
   <script>
-    /**
-     * Repositorio permanente de despliegue:
-     * https://fotovideorostik.github.io/hub-apps/
-     */
+    // Despliegue permanente en https://fotovideorostik.github.io/hub-apps/
     const PERMANENT_REPO = {
       owner: 'fotovideorostik',
       repo: 'hub-apps',
@@ -487,39 +631,41 @@
     const STORAGE_KEYS = {
       GH_CONFIG: 'hubapps_gh_config_v2',
       APPS_CACHE: 'hubapps_cache_v2',
+      SETTINGS_CACHE: 'hubapps_settings_v2',
       THEME: 'hubapps_theme_v2'
+    };
+
+    // Paleta de 10 colores de acento Studio
+    const ACCENT_PRESETS = [
+      { id: 'orange',  name: 'Naranja Studio',  hex: '#ff7b00', hover: '#ff8e24', textLight: '#c95d00', textDark: '#ff9633', contrast: '#0c0b0a', rgb: '255, 123, 0' },
+      { id: 'amber',   name: 'Ámbar Solar',     hex: '#f59e0b', hover: '#fbbf24', textLight: '#b45309', textDark: '#fbbf24', contrast: '#0c0b0a', rgb: '245, 158, 11' },
+      { id: 'lime',    name: 'Lima Eléctrico',  hex: '#84cc16', hover: '#a3e635', textLight: '#4d7c0f', textDark: '#a3e635', contrast: '#0c0b0a', rgb: '132, 204, 22' },
+      { id: 'emerald', name: 'Esmeralda',       hex: '#10b981', hover: '#34d399', textLight: '#047857', textDark: '#34d399', contrast: '#0c0b0a', rgb: '16, 185, 129' },
+      { id: 'cyan',    name: 'Cian Turquesa',   hex: '#06b6d4', hover: '#22d3ee', textLight: '#0e7490', textDark: '#22d3ee', contrast: '#0c0b0a', rgb: '6, 182, 212' },
+      { id: 'blue',    name: 'Azul Cobalto',    hex: '#3b82f6', hover: '#60a5fa', textLight: '#1d4ed8', textDark: '#60a5fa', contrast: '#ffffff', rgb: '59, 130, 246' },
+      { id: 'indigo',  name: 'Índigo Neón',     hex: '#6366f1', hover: '#818cf8', textLight: '#4338ca', textDark: '#818cf8', contrast: '#ffffff', rgb: '99, 102, 241' },
+      { id: 'violet',  name: 'Violeta Real',    hex: '#8b5cf6', hover: '#a78bfa', textLight: '#6d28d9', textDark: '#a78bfa', contrast: '#ffffff', rgb: '139, 92, 246' },
+      { id: 'pink',    name: 'Magenta Vivo',    hex: '#ec4899', hover: '#f472b6', textLight: '#be185d', textDark: '#f472b6', contrast: '#ffffff', rgb: '236, 72, 153' },
+      { id: 'rose',    name: 'Carmesí Coral',   hex: '#f43f5e', hover: '#fb7185', textLight: '#be123c', textDark: '#fb7185', contrast: '#ffffff', rgb: '244, 63, 94' }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      headerTitle: 'Hub Apps',
+      headerSubtitle: 'fotovideorostik.github.io/hub-apps • Lanzador centralizado',
+      sectionTitle: 'Mis Herramientas',
+      sectionSubtitle: 'Acceso rápido a tus aplicaciones web desplegadas en GitHub Pages.',
+      accentId: 'orange'
     };
 
     // Herramientas iniciales por defecto
     const DEFAULT_APPS = [
-      {
-        nombre: 'Árboles Castro',
-        url: 'https://fotovideorostik.github.io/arboles-castro/',
-        icono: '🌳'
-      },
-      {
-        nombre: 'App Dado',
-        url: 'https://fotovideorostik.github.io/app-dado/',
-        icono: '🎲'
-      },
-      {
-        nombre: 'Fruta Temporada',
-        url: 'https://fotovideorostik.github.io/Fruta-Temporada/',
-        icono: '🍎'
-      },
-      {
-        nombre: 'Agenda Grabación',
-        url: 'https://fotovideorostik.github.io/agenda-edicion-grabacion/',
-        icono: '📅'
-      },
-      {
-        nombre: 'Análisis Reels',
-        url: 'https://fotovideorostik.github.io/herramienta-analisis-reels/',
-        icono: '🎬'
-      }
+      { nombre: 'Árboles Castro', url: 'https://fotovideorostik.github.io/arboles-castro/', icono: '🌳' },
+      { nombre: 'App Dado', url: 'https://fotovideorostik.github.io/app-dado/', icono: '🎲' },
+      { nombre: 'Fruta Temporada', url: 'https://fotovideorostik.github.io/Fruta-Temporada/', icono: '🍎' },
+      { nombre: 'Agenda Grabación', url: 'https://fotovideorostik.github.io/agenda-edicion-grabacion/', icono: '📅' }
     ];
 
-    // Estado global reactivo
+    // Estado Reactivo Global
     const state = {
       config: {
         owner: PERMANENT_REPO.owner,
@@ -529,10 +675,132 @@
         token: ''
       },
       apps: [],
+      settings: { ...DEFAULT_SETTINGS },
       fileSha: null,
       isEditMode: false,
+      editingAppIndex: null,
+      draftAccentId: 'orange',
       searchQuery: ''
     };
+
+    // =========================================================================
+    // PERSONALIZACIÓN (COLOR DE ACENTO, TÍTULOS Y SUBTÍTULOS)
+    // =========================================================================
+
+    function updateFaviconWithAccent(preset) {
+      const link = document.getElementById('dynamicFavicon');
+      if (!link) return;
+      const c1 = encodeURIComponent(preset.textDark);
+      const c2 = encodeURIComponent(preset.hex);
+      const svg = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='${c1}'/%3E%3Cstop offset='100%25' stop-color='${c2}'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23151311' stroke='%23292522' stroke-width='2'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 13v20M32 33L16 42M32 33l16 9' stroke='${c2}' stroke-opacity='0.38' stroke-width='2' stroke-dasharray='3 3'/%3E%3Cpolygon points='32,13 48,22 48,42 32,51 16,42 16,22' stroke='url(%23g)' stroke-width='2.8'/%3E%3Cpath d='M16 22l16 9 16-9M32 31v20' stroke='%23f7f5f2' stroke-width='2.4'/%3E%3Ccircle cx='32' cy='13' r='2.2' fill='${c1}'/%3E%3Ccircle cx='48' cy='22' r='2.2' fill='${c1}'/%3E%3Ccircle cx='48' cy='42' r='2.2' fill='${c1}'/%3E%3Ccircle cx='32' cy='51' r='2.2' fill='${c1}'/%3E%3Ccircle cx='16' cy='42' r='2.2' fill='${c1}'/%3E%3Ccircle cx='16' cy='22' r='2.2' fill='${c1}'/%3E%3Ccircle cx='32' cy='31' r='2.5' fill='${c2}'/%3E%3C/g%3E%3C/svg%3E`;
+      link.setAttribute('href', svg);
+    }
+
+    function applyAccentColor(accentId) {
+      const preset = ACCENT_PRESETS.find((p) => p.id === accentId) || ACCENT_PRESETS[0];
+      const root = document.documentElement.style;
+      root.setProperty('--accent', preset.hex);
+      root.setProperty('--accent-hover', preset.hover);
+      root.setProperty('--accent-text-light', preset.textLight);
+      root.setProperty('--accent-text-dark', preset.textDark);
+      root.setProperty('--accent-contrast', preset.contrast);
+      root.setProperty('--accent-rgb', preset.rgb);
+      updateFaviconWithAccent(preset);
+    }
+
+    function applySiteTextsAndTheme() {
+      const s = { ...DEFAULT_SETTINGS, ...state.settings };
+      applyAccentColor(s.accentId);
+
+      const headerTitleEl = document.getElementById('headerTitleDisplay');
+      const headerSubEl = document.getElementById('headerSubtitleDisplay');
+      const sectionTitleEl = document.getElementById('sectionTitleDisplay');
+      const sectionSubEl = document.getElementById('sectionSubtitleDisplay');
+
+      if (headerTitleEl) {
+        const words = (s.headerTitle || 'Hub Apps').trim().split(/\s+/);
+        if (words.length > 1) {
+          const lastWord = words.pop();
+          headerTitleEl.innerHTML = `${escapeHtml(words.join(' '))} <span class="accent-text">${escapeHtml(lastWord)}</span>`;
+        } else {
+          headerTitleEl.innerHTML = `<span class="accent-text">${escapeHtml(words[0] || 'Hub')}</span>`;
+        }
+      }
+
+      if (headerSubEl) {
+        headerSubEl.textContent = s.headerSubtitle || '';
+      }
+
+      if (sectionTitleEl) {
+        sectionTitleEl.textContent = s.sectionTitle || 'Mis Herramientas';
+      }
+
+      if (sectionSubEl) {
+        sectionSubEl.textContent = s.sectionSubtitle || '';
+      }
+
+      document.title = `${s.headerTitle || 'Hub Apps'} • ${s.sectionTitle || 'Mis Herramientas'}`;
+    }
+
+    function renderAccentSwatches() {
+      const container = document.getElementById('accentSwatchesGrid');
+      const nameLabel = document.getElementById('selectedAccentName');
+      if (!container) return;
+
+      const activePreset = ACCENT_PRESETS.find((p) => p.id === state.draftAccentId) || ACCENT_PRESETS[0];
+      if (nameLabel) nameLabel.textContent = activePreset.name;
+
+      container.innerHTML = ACCENT_PRESETS.map((preset) => {
+        const isSelected = preset.id === state.draftAccentId;
+        return `
+          <button type="button"
+            onclick="selectDraftAccent('${preset.id}')"
+            class="group flex flex-col items-center gap-1.5 p-2 rounded-xl border transition-all ${
+              isSelected
+                ? 'bg-white dark:bg-studio-darkCard border-stone-900 dark:border-white scale-105 shadow-sm'
+                : 'border-transparent hover:bg-white/60 dark:hover:bg-studio-darkCard/60'
+            }"
+            title="${escapeHtml(preset.name)}">
+            <span class="w-7 h-7 rounded-full flex items-center justify-center shadow-inner transition-transform group-hover:scale-110"
+              style="background-color: ${preset.hex}; color: ${preset.contrast};">
+              ${isSelected ? '<i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>' : ''}
+            </span>
+            <span class="text-[10px] font-semibold text-stone-600 dark:text-stone-300 truncate max-w-full">
+              ${escapeHtml(preset.name.split(' ')[0])}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      lucide.createIcons({ nodes: [container] });
+    }
+
+    function selectDraftAccent(accentId) {
+      state.draftAccentId = accentId;
+      applyAccentColor(accentId);
+      renderAccentSwatches();
+    }
+
+    function openCustomizeModal() {
+      const s = { ...DEFAULT_SETTINGS, ...state.settings };
+      state.draftAccentId = s.accentId || 'orange';
+      document.getElementById('inputHeaderTitle').value = s.headerTitle;
+      document.getElementById('inputHeaderSubtitle').value = s.headerSubtitle;
+      document.getElementById('inputSectionTitle').value = s.sectionTitle;
+      document.getElementById('inputSectionSubtitle').value = s.sectionSubtitle;
+      renderAccentSwatches();
+      openModal('customizeModal');
+    }
+
+    function resetCustomizationDefaults() {
+      state.draftAccentId = DEFAULT_SETTINGS.accentId;
+      document.getElementById('inputHeaderTitle').value = DEFAULT_SETTINGS.headerTitle;
+      document.getElementById('inputHeaderSubtitle').value = DEFAULT_SETTINGS.headerSubtitle;
+      document.getElementById('inputSectionTitle').value = DEFAULT_SETTINGS.sectionTitle;
+      document.getElementById('inputSectionSubtitle').value = DEFAULT_SETTINGS.sectionSubtitle;
+      applyAccentColor(DEFAULT_SETTINGS.accentId);
+      renderAccentSwatches();
+    }
 
     // =========================================================================
     // UTILIDADES UTF-8 / BASE64, ESCAPE HTML, TOASTS Y MODALES
@@ -569,11 +837,12 @@
 
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
+      if (!container) return;
       const toast = document.createElement('div');
       const colors = {
         success: 'bg-emerald-600 text-white shadow-emerald-950/30',
         error: 'bg-rose-600 text-white shadow-rose-950/30',
-        warning: 'bg-[#ff7b00] text-stone-950 shadow-[#ff7b00]/30',
+        warning: 'accent-bg accent-shadow',
         info: 'bg-stone-900 dark:bg-stone-800 text-white border border-stone-700'
       };
       const icons = {
@@ -598,7 +867,7 @@
       setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-2');
         setTimeout(() => toast.remove(), 300);
-      }, 4000);
+      }, 3800);
     }
 
     function showConfirmDialog(title, message, confirmLabel = 'Eliminar') {
@@ -612,6 +881,7 @@
 
         modal.classList.remove('hidden');
         modal.classList.add('flex');
+        lucide.createIcons({ nodes: [modal] });
 
         const cleanup = (result) => {
           modal.classList.add('hidden');
@@ -646,13 +916,8 @@
       }
     }
 
-    function pickEmoji(emoji) {
-      const input = document.getElementById('inputAppIcon');
-      if (input) input.value = emoji;
-    }
-
     // =========================================================================
-    // PERSISTENCIA CON GITHUB API (LECTURA Y ESCRITURA DE apps.json)
+    // CAPA DE PERSISTENCIA CON GITHUB API (LECTURA Y ESCRITURA DE apps.json)
     // =========================================================================
 
     function isGithubConfigured() {
@@ -669,9 +934,9 @@
     function updateGithubStatusUI() {
       const dot = document.getElementById('ghStatusDot');
       const text = document.getElementById('ghStatusText');
-      const banner = document.getElementById('setupBanner');
       const subDot = document.getElementById('syncSubDot');
       const subText = document.getElementById('syncSubText');
+      const banner = document.getElementById('setupBanner');
 
       if (isGithubConfigured()) {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
@@ -680,11 +945,26 @@
         subText.textContent = 'Sincronizado con GitHub';
         banner.classList.add('hidden');
       } else {
-        dot.className = 'w-2 h-2 rounded-full bg-[#ff7b00] animate-pulse shrink-0';
+        dot.className = 'w-2 h-2 rounded-full accent-dot animate-pulse shrink-0';
         text.textContent = 'GitHub';
-        subDot.className = 'w-2 h-2 rounded-full bg-[#ff7b00] shrink-0';
+        subDot.className = 'w-2 h-2 rounded-full accent-dot shrink-0';
         subText.textContent = 'Solo lectura (Sin PAT)';
         banner.classList.remove('hidden');
+      }
+    }
+
+    function applyParsedRepoPayload(parsed) {
+      if (Array.isArray(parsed)) {
+        state.apps = parsed;
+      } else if (parsed && typeof parsed === 'object') {
+        if (Array.isArray(parsed.apps)) {
+          state.apps = parsed.apps;
+        }
+        if (parsed.settings && typeof parsed.settings === 'object') {
+          state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+          localStorage.setItem(STORAGE_KEYS.SETTINGS_CACHE, JSON.stringify(state.settings));
+          applySiteTextsAndTheme();
+        }
       }
     }
 
@@ -698,12 +978,9 @@
         const rawText = await res.text();
         if (!rawText || !rawText.trim()) return false;
         const parsed = JSON.parse(rawText);
-        if (Array.isArray(parsed)) {
-          state.apps = parsed;
-          localStorage.setItem(STORAGE_KEYS.APPS_CACHE, JSON.stringify(state.apps));
-          return true;
-        }
-        return false;
+        applyParsedRepoPayload(parsed);
+        localStorage.setItem(STORAGE_KEYS.APPS_CACHE, JSON.stringify(state.apps));
+        return true;
       } catch (e) {
         return false;
       }
@@ -717,7 +994,6 @@
       if (syncIcon) syncIcon.classList.add('animate-spin');
 
       try {
-        // Cargar caché local instantánea si existe
         const cached = localStorage.getItem(STORAGE_KEYS.APPS_CACHE);
         if (cached && state.apps.length === 0) {
           try {
@@ -749,7 +1025,6 @@
         });
 
         if (response.status === 404) {
-          // Si apps.json no existe todavía en el repo, lo creamos con las apps actuales
           state.fileSha = null;
           if (state.apps.length === 0) state.apps = [...DEFAULT_APPS];
           const created = await pushAppsToGitHub(state.apps, 'Inicializar apps.json en Hub Apps', true);
@@ -775,7 +1050,7 @@
           await pushAppsToGitHub(state.apps, 'Inicializar apps.json vacío', true);
         } else {
           const parsed = JSON.parse(decodedStr);
-          state.apps = Array.isArray(parsed) ? parsed : [...DEFAULT_APPS];
+          applyParsedRepoPayload(parsed);
         }
 
         localStorage.setItem(STORAGE_KEYS.APPS_CACHE, JSON.stringify(state.apps));
@@ -800,7 +1075,7 @@
     }
 
     /**
-     * Guarda el array de aplicaciones en apps.json dentro del repositorio GitHub
+     * Guarda las aplicaciones y la personalización en apps.json dentro del repositorio GitHub
      */
     async function pushAppsToGitHub(newAppsArray, commitMessage = 'Actualizar apps.json desde Hub Apps', silent = false) {
       if (!isGithubConfigured()) {
@@ -813,7 +1088,11 @@
       if (syncIcon) syncIcon.classList.add('animate-spin');
 
       try {
-        const jsonString = JSON.stringify(newAppsArray, null, 2);
+        const repoDocument = {
+          settings: { ...DEFAULT_SETTINGS, ...state.settings },
+          apps: newAppsArray
+        };
+        const jsonString = JSON.stringify(repoDocument, null, 2);
         const encodedContent = utf8ToBase64(jsonString);
 
         const payload = {
@@ -854,6 +1133,7 @@
 
         state.apps = newAppsArray;
         localStorage.setItem(STORAGE_KEYS.APPS_CACHE, JSON.stringify(state.apps));
+        localStorage.setItem(STORAGE_KEYS.SETTINGS_CACHE, JSON.stringify(state.settings));
         document.getElementById('ghPermissionAlert').classList.add('hidden');
         renderGrid();
         return true;
@@ -914,22 +1194,30 @@
 
           return `
             <div class="relative group">
-              <!-- Botón eliminar (visible en Modo Edición) -->
+              <!-- Botón editar acceso (visible en Modo Edición) -->
+              <button type="button"
+                onclick="openEditAppModal(${app.originalIndex})"
+                class="card-action-badge ${state.isEditMode ? 'flex' : 'hidden'} absolute -top-2 -left-2 z-20 w-7 h-7 rounded-full accent-bg border-2 border-studio-lightBg dark:border-studio-darkBg items-center justify-center shadow-lg transition-transform active:scale-90"
+                title="Editar ${safeName}">
+                <i data-lucide="pencil" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+              </button>
+
+              <!-- Botón eliminar acceso (visible en Modo Edición) -->
               <button type="button"
                 onclick="handleDeleteApp(${app.originalIndex})"
-                class="delete-badge ${state.isEditMode ? 'flex' : 'hidden'} absolute -top-2 -right-2 z-20 w-7 h-7 rounded-full bg-rose-600 hover:bg-rose-500 text-white border-2 border-studio-lightBg dark:border-studio-darkBg items-center justify-center shadow-lg transition-transform active:scale-90"
+                class="card-action-badge ${state.isEditMode ? 'flex' : 'hidden'} absolute -top-2 -right-2 z-20 w-7 h-7 rounded-full bg-rose-600 hover:bg-rose-500 text-white border-2 border-studio-lightBg dark:border-studio-darkBg items-center justify-center shadow-lg transition-transform active:scale-90"
                 title="Eliminar ${safeName}">
                 <i data-lucide="x" class="w-3.5 h-3.5 stroke-[2.75]"></i>
               </button>
 
-              <!-- Tarjeta de Aplicación -->
+              <!-- Tarjeta de Aplicación (Títulos en Montserrat Bold) -->
               <a href="${safeUrl}"
-                onclick="if(state.isEditMode){ event.preventDefault(); }"
-                class="app-card h-full rounded-2xl bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder hover:border-[#ff7b00] p-3.5 sm:p-4 flex flex-col items-center justify-center text-center aspect-[1/1.12] shadow-sm hover:shadow-md hover:shadow-[#ff7b00]/10 active:scale-[0.95] transition-all duration-150">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#ff7b00]/15 border border-[#ff7b00]/25 flex items-center justify-center text-2xl sm:text-3xl mb-2.5 group-hover:-translate-y-0.5 transition-transform">
+                onclick="if(state.isEditMode){ event.preventDefault(); openEditAppModal(${app.originalIndex}); }"
+                class="app-card h-full rounded-2xl bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder accent-card-hover p-3.5 sm:p-4 flex flex-col items-center justify-center text-center aspect-[1/1.12] shadow-sm active:scale-[0.95] transition-all duration-150">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl accent-soft-bg border accent-soft-border flex items-center justify-center text-2xl sm:text-3xl mb-2.5 group-hover:-translate-y-0.5 transition-transform">
                   ${safeIcon}
                 </div>
-                <span class="text-xs sm:text-[13px] font-semibold text-stone-800 dark:text-stone-100 leading-tight line-clamp-2 break-words">
+                <span class="font-montserrat font-bold text-xs sm:text-[13px] text-stone-800 dark:text-stone-100 leading-tight line-clamp-2 break-words">
                   ${safeName}
                 </span>
               </a>
@@ -942,37 +1230,37 @@
     }
 
     async function handleDeleteApp(originalIndex) {
-      const targetApp = state.apps[originalIndex];
-      if (!targetApp) return;
-
       if (!isGithubConfigured()) {
-        showToast('Configura tu PAT de GitHub para eliminar herramientas.', 'warning');
+        showToast('Configura tu PAT de GitHub primero para eliminar herramientas.', 'warning');
         openGithubModal();
         return;
       }
 
+      const targetApp = state.apps[originalIndex];
+      if (!targetApp) return;
+
       const confirmed = await showConfirmDialog(
         `Eliminar "${targetApp.nombre}"`,
-        'Esta herramienta se eliminará de tu lista en apps.json dentro de GitHub.',
+        'Esta acción eliminará el acceso de apps.json en tu repositorio de GitHub.',
         'Eliminar'
       );
       if (!confirmed) return;
 
-      const updated = state.apps.filter((_, idx) => idx !== originalIndex);
+      const updated = state.apps.filter((_, i) => i !== originalIndex);
       const ok = await pushAppsToGitHub(updated, `Eliminar herramienta: ${targetApp.nombre}`, false);
       if (ok) {
-        showToast(`"${targetApp.nombre}" eliminada correctamente.`, 'info');
+        showToast(`"${targetApp.nombre}" eliminada de GitHub.`, 'info');
       }
     }
 
-    function toggleEditMode(forceState = null) {
-      if (!isGithubConfigured() && (forceState === true || !state.isEditMode)) {
-        showToast('Introduce tu PAT de GitHub para activar la edición.', 'warning');
+    function toggleEditMode(forceValue = null) {
+      if (!isGithubConfigured() && !state.isEditMode) {
+        showToast('Conecta tu PAT de GitHub para editar o eliminar aplicaciones.', 'warning');
         openGithubModal();
         return;
       }
 
-      state.isEditMode = forceState !== null ? forceState : !state.isEditMode;
+      state.isEditMode = typeof forceValue === 'boolean' ? forceValue : !state.isEditMode;
       document.body.classList.toggle('edit-mode', state.isEditMode);
 
       const btnEdit = document.getElementById('btnEditMode');
@@ -980,11 +1268,11 @@
       const exitInline = document.getElementById('btnExitEditInline');
 
       if (state.isEditMode) {
-        btnEdit.className = 'flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border whitespace-nowrap shrink-0 transition-all bg-[#ff7b00]/15 text-[#c95d00] dark:text-[#ff9633] border-[#ff7b00]/40';
+        btnEdit.className = 'flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border whitespace-nowrap shrink-0 transition-all accent-soft-bg accent-text-adaptive accent-soft-border';
         if (editLabel) editLabel.textContent = 'Editando';
         exitInline.classList.remove('hidden');
         exitInline.classList.add('inline-flex');
-        showToast('Pulsa la X roja en cualquier tarjeta para eliminarla.', 'info');
+        showToast('Pulsa sobre cualquier tarjeta o su lápiz para editarla, o la X para eliminarla.', 'info');
       } else {
         btnEdit.className = 'flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold border whitespace-nowrap shrink-0 transition-all bg-stone-100 hover:bg-stone-200 dark:bg-studio-darkCard dark:hover:bg-stone-800 border-studio-lightBorder dark:border-studio-darkBorder text-stone-700 dark:text-stone-200';
         if (editLabel) editLabel.textContent = 'Editar';
@@ -1002,7 +1290,7 @@
     }
 
     // =========================================================================
-    // MODALES DE ACCIÓN (AÑADIR APP Y CONFIGURAR GITHUB)
+    // MODALES DE ACCIÓN (AÑADIR / EDITAR APP Y CONFIGURAR GITHUB)
     // =========================================================================
 
     function triggerAddAppModal() {
@@ -1011,9 +1299,35 @@
         openGithubModal();
         return;
       }
+      state.editingAppIndex = null;
+      document.getElementById('appModalTitle').textContent = 'Nueva Herramienta';
+      document.getElementById('appModalSubtitle').innerHTML = 'Se guardará automáticamente en <code class="font-mono">apps.json</code>';
       document.getElementById('formAddApp').reset();
       openModal('addAppModal');
       setTimeout(() => document.getElementById('inputAppName').focus(), 60);
+    }
+
+    function openEditAppModal(originalIndex) {
+      if (!isGithubConfigured()) {
+        showToast('Configura tu PAT de GitHub primero para editar accesos.', 'warning');
+        openGithubModal();
+        return;
+      }
+      const app = state.apps[originalIndex];
+      if (!app) return;
+
+      state.editingAppIndex = originalIndex;
+      document.getElementById('appModalTitle').textContent = 'Editar Herramienta';
+      document.getElementById('appModalSubtitle').textContent = 'Modifica el nombre, enlace o icono de este acceso';
+      document.getElementById('inputAppName').value = app.nombre || '';
+      document.getElementById('inputAppUrl').value = app.url || '';
+      document.getElementById('inputAppIcon').value = app.icono || '🔗';
+      openModal('addAppModal');
+      setTimeout(() => document.getElementById('inputAppName').focus(), 60);
+    }
+
+    function pickEmoji(emoji) {
+      document.getElementById('inputAppIcon').value = emoji;
     }
 
     function openGithubModal() {
@@ -1037,11 +1351,11 @@
     }
 
     // =========================================================================
-    // INICIALIZACIÓN Y EVENTOS
+    // INICIALIZACIÓN Y LISTENERS DEL DOM
     // =========================================================================
 
     document.addEventListener('DOMContentLoaded', async () => {
-      // 1. Tema Claro / Oscuro (Oscuro por defecto estilo Studio)
+      // 1. Restaurar tema guardado (oscuro por defecto)
       const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
       const metaTheme = document.getElementById('metaThemeColor');
       if (savedTheme === 'light') {
@@ -1052,7 +1366,7 @@
         if (metaTheme) metaTheme.setAttribute('content', '#0c0b0a');
       }
 
-      // 2. Cargar configuración de GitHub guardada
+      // 2. Cargar configuración de GitHub y personalización guardada
       try {
         const savedCfg = localStorage.getItem(STORAGE_KEYS.GH_CONFIG);
         if (savedCfg) {
@@ -1065,7 +1379,14 @@
             token: parsed.token || ''
           };
         }
+
+        const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS_CACHE);
+        if (savedSettings) {
+          state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
+        }
       } catch (e) {}
+
+      applySiteTextsAndTheme();
 
       // 3. Listeners de botones superiores
       document.getElementById('btnToggleTheme').addEventListener('click', () => {
@@ -1074,6 +1395,7 @@
         if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0c0b0a' : '#f7f5f2');
       });
 
+      document.getElementById('btnOpenCustomizeModal').addEventListener('click', openCustomizeModal);
       document.getElementById('btnEditMode').addEventListener('click', () => toggleEditMode());
       document.getElementById('btnOpenGithubModal').addEventListener('click', openGithubModal);
       document.getElementById('btnHeaderAddApp').addEventListener('click', triggerAddAppModal);
@@ -1085,7 +1407,7 @@
         renderGrid();
       });
 
-      // 5. Formulario: Añadir Nueva WebApp
+      // 5. Formulario: Añadir o Editar WebApp
       document.getElementById('formAddApp').addEventListener('submit', async (e) => {
         e.preventDefault();
         const btnSave = document.getElementById('btnSaveApp');
@@ -1100,25 +1422,73 @@
         btnSave.disabled = true;
         btnSave.innerHTML = '<span>Guardando...</span>';
 
-        // Sincronizar antes de escribir para evitar pisar cambios recientes
+        const editIdx = state.editingAppIndex;
+
         if (isGithubConfigured()) {
           await fetchAppsFromGitHub(true);
         }
 
-        const updatedList = [...state.apps, { nombre, url, icono }];
-        const ok = await pushAppsToGitHub(updatedList, `Añadir herramienta: ${nombre}`, false);
+        let updatedList;
+        let commitMsg;
+        let toastMsg;
+
+        if (editIdx !== null && state.apps[editIdx]) {
+          updatedList = state.apps.map((item, idx) => (idx === editIdx ? { nombre, url, icono } : item));
+          commitMsg = `Editar herramienta: ${nombre}`;
+          toastMsg = `"${nombre}" actualizada en GitHub.`;
+        } else {
+          updatedList = [...state.apps, { nombre, url, icono }];
+          commitMsg = `Añadir herramienta: ${nombre}`;
+          toastMsg = `"${nombre}" guardada en GitHub.`;
+        }
+
+        const ok = await pushAppsToGitHub(updatedList, commitMsg, false);
 
         btnSave.disabled = false;
         btnSave.innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>Guardar en GitHub</span>';
         lucide.createIcons({ nodes: [btnSave] });
 
         if (ok) {
+          state.editingAppIndex = null;
           closeModal('addAppModal');
-          showToast(`"${nombre}" guardada en GitHub.`, 'success');
+          showToast(toastMsg, 'success');
         }
       });
 
-      // 6. Formulario: Configuración GitHub PAT
+      // 6. Formulario: Personalizar Títulos, Subtítulos y Color de Acento
+      document.getElementById('formCustomize').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btnSaveCust = document.getElementById('btnSaveCustomization');
+
+        state.settings = {
+          headerTitle: document.getElementById('inputHeaderTitle').value.trim() || DEFAULT_SETTINGS.headerTitle,
+          headerSubtitle: document.getElementById('inputHeaderSubtitle').value.trim(),
+          sectionTitle: document.getElementById('inputSectionTitle').value.trim() || DEFAULT_SETTINGS.sectionTitle,
+          sectionSubtitle: document.getElementById('inputSectionSubtitle').value.trim(),
+          accentId: state.draftAccentId || DEFAULT_SETTINGS.accentId
+        };
+
+        localStorage.setItem(STORAGE_KEYS.SETTINGS_CACHE, JSON.stringify(state.settings));
+        applySiteTextsAndTheme();
+
+        if (isGithubConfigured()) {
+          btnSaveCust.disabled = true;
+          btnSaveCust.innerHTML = '<span>Guardando...</span>';
+          const ok = await pushAppsToGitHub(state.apps, 'Actualizar personalización de Hub Apps', true);
+          btnSaveCust.disabled = false;
+          btnSaveCust.innerHTML = '<i data-lucide="check" class="w-4 h-4 stroke-[2.5]"></i><span>Aplicar y Guardar</span>';
+          lucide.createIcons({ nodes: [btnSaveCust] });
+          if (ok) {
+            closeModal('customizeModal');
+            showToast('Personalización guardada y sincronizada en GitHub.', 'success');
+          }
+        } else {
+          closeModal('customizeModal');
+          showToast('Personalización guardada en este navegador.', 'success');
+        }
+      });
+
+      // 7. Formulario: Configuración GitHub PAT
       document.getElementById('githubForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         state.config = {
@@ -1138,7 +1508,7 @@
         }
       });
 
-      // 7. Inicializar iconos y cargar datos iniciales
+      // 8. Inicializar iconos y cargar datos iniciales
       lucide.createIcons();
       updateGithubStatusUI();
       await fetchAppsFromGitHub(true);
