@@ -162,6 +162,35 @@
     .card-action-badge {
       animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
+
+    /* Animación de giro controlada exclusivamente durante sincronización */
+    @keyframes studioSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    #btnSyncNow.is-syncing svg,
+    #btnSyncNow.is-syncing #syncIcon {
+      animation: studioSpin 0.85s linear infinite;
+    }
+
+    /* Brillo suave cuando hay cambios locales sin sincronizar con la BD */
+    @keyframes syncGlowPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.45), 0 0 12px rgba(var(--accent-rgb), 0.25);
+        border-color: rgba(var(--accent-rgb), 0.75);
+      }
+      50% {
+        box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.72), 0 0 20px rgba(var(--accent-rgb), 0.5);
+        border-color: var(--accent);
+      }
+    }
+
+    .sync-btn-dirty {
+      animation: syncGlowPulse 2.2s ease-in-out infinite;
+      background-color: rgba(var(--accent-rgb), 0.12) !important;
+      color: var(--accent) !important;
+    }
   </style>
 </head>
 <body class="bg-studio-lightBg text-stone-900 dark:bg-studio-darkBg dark:text-stone-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200 pb-24">
@@ -228,8 +257,9 @@
 
           <!-- Botón Sincronizar Manualmente -->
           <button id="btnSyncNow" type="button"
-            class="p-2.5 rounded-xl text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder whitespace-nowrap shrink-0 transition-all"
+            class="relative p-2.5 rounded-xl text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder whitespace-nowrap shrink-0 transition-all"
             title="Sincronizar apps.json desde GitHub">
+            <span id="syncDirtyDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full accent-dot ring-2 ring-studio-lightBg dark:ring-studio-darkBg"></span>
             <i data-lucide="refresh-cw" id="syncIcon" class="w-4 h-4 shrink-0"></i>
           </button>
 
@@ -632,6 +662,7 @@
       GH_CONFIG: 'hubapps_gh_config_v2',
       APPS_CACHE: 'hubapps_cache_v2',
       SETTINGS_CACHE: 'hubapps_settings_v2',
+      UNSYNCED_FLAG: 'hubapps_unsynced_v2',
       THEME: 'hubapps_theme_v2'
     };
 
@@ -677,6 +708,8 @@
       apps: [],
       settings: { ...DEFAULT_SETTINGS },
       fileSha: null,
+      isSyncing: false,
+      hasUnsyncedChanges: false,
       isEditMode: false,
       editingAppIndex: null,
       draftAccentId: 'orange',
@@ -931,25 +964,80 @@
       return `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${cleanPath}`;
     }
 
+    function setSyncingState(isSyncing) {
+      state.isSyncing = Boolean(isSyncing);
+      const btnSync = document.getElementById('btnSyncNow');
+      if (btnSync) {
+        btnSync.classList.toggle('is-syncing', state.isSyncing);
+      }
+      updateGithubStatusUI();
+    }
+
+    function setUnsyncedChanges(isDirty) {
+      state.hasUnsyncedChanges = Boolean(isDirty);
+      try {
+        if (state.hasUnsyncedChanges) {
+          localStorage.setItem(STORAGE_KEYS.UNSYNCED_FLAG, '1');
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.UNSYNCED_FLAG);
+        }
+      } catch (e) {}
+      updateGithubStatusUI();
+    }
+
     function updateGithubStatusUI() {
       const dot = document.getElementById('ghStatusDot');
       const text = document.getElementById('ghStatusText');
       const subDot = document.getElementById('syncSubDot');
       const subText = document.getElementById('syncSubText');
       const banner = document.getElementById('setupBanner');
+      const btnSync = document.getElementById('btnSyncNow');
+      const dirtyDot = document.getElementById('syncDirtyDot');
+
+      if (btnSync) {
+        const showGlow = !state.isSyncing && state.hasUnsyncedChanges;
+        btnSync.classList.toggle('sync-btn-dirty', showGlow);
+        if (dirtyDot) {
+          dirtyDot.classList.toggle('hidden', !showGlow);
+        }
+        if (state.isSyncing) {
+          btnSync.title = 'Sincronizando con GitHub...';
+        } else if (state.hasUnsyncedChanges) {
+          btnSync.title = 'Hay cambios en la página sin actualizar en la BD. Pulsa para guardar en GitHub.';
+        } else {
+          btnSync.title = 'Sincronizar apps.json desde GitHub';
+        }
+      }
 
       if (isGithubConfigured()) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
-        text.textContent = 'Conectado';
-        subDot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
-        subText.textContent = 'Sincronizado con GitHub';
         banner.classList.add('hidden');
+        if (state.isSyncing) {
+          dot.className = 'w-2 h-2 rounded-full accent-dot animate-pulse shrink-0';
+          text.textContent = 'Sincronizando...';
+          subDot.className = 'w-2 h-2 rounded-full accent-dot animate-pulse shrink-0';
+          subText.textContent = 'Actualizando BD...';
+        } else if (state.hasUnsyncedChanges) {
+          dot.className = 'w-2 h-2 rounded-full accent-dot animate-pulse shrink-0';
+          text.textContent = 'Pendiente';
+          subDot.className = 'w-2 h-2 rounded-full accent-dot animate-pulse shrink-0';
+          subText.textContent = 'Cambios sin subir a BD';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+          text.textContent = 'Conectado';
+          subDot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+          subText.textContent = 'Sincronizado con GitHub';
+        }
       } else {
         dot.className = 'w-2 h-2 rounded-full accent-dot animate-pulse shrink-0';
         text.textContent = 'GitHub';
-        subDot.className = 'w-2 h-2 rounded-full accent-dot shrink-0';
-        subText.textContent = 'Solo lectura (Sin PAT)';
         banner.classList.remove('hidden');
+        if (state.hasUnsyncedChanges) {
+          subDot.className = 'w-2 h-2 rounded-full accent-dot animate-pulse shrink-0';
+          subText.textContent = 'Cambios locales sin PAT';
+        } else {
+          subDot.className = 'w-2 h-2 rounded-full accent-dot shrink-0';
+          subText.textContent = 'Solo lectura (Sin PAT)';
+        }
       }
     }
 
@@ -989,9 +1077,8 @@
     /**
      * Carga apps.json desde GitHub API (o fallback público si no hay PAT)
      */
-    async function fetchAppsFromGitHub(silent = false) {
-      const syncIcon = document.getElementById('syncIcon');
-      if (syncIcon) syncIcon.classList.add('animate-spin');
+    async function fetchAppsFromGitHub(silent = false, preserveLocalPending = false) {
+      setSyncingState(true);
 
       try {
         const cached = localStorage.getItem(STORAGE_KEYS.APPS_CACHE);
@@ -1006,11 +1093,12 @@
         }
 
         if (!isGithubConfigured()) {
-          const loadedPublic = await fetchPublicAppsFallback();
-          if (!loadedPublic && state.apps.length === 0) {
-            state.apps = [...DEFAULT_APPS];
+          if (!preserveLocalPending && !state.hasUnsyncedChanges) {
+            const loadedPublic = await fetchPublicAppsFallback();
+            if (!loadedPublic && state.apps.length === 0) {
+              state.apps = [...DEFAULT_APPS];
+            }
           }
-          updateGithubStatusUI();
           renderGrid();
           return true;
         }
@@ -1044,17 +1132,22 @@
         state.fileSha = data.sha;
         document.getElementById('ghPermissionAlert').classList.add('hidden');
 
-        const decodedStr = data.content ? base64ToUtf8(data.content).trim() : '';
-        if (!decodedStr) {
-          state.apps = [...DEFAULT_APPS];
-          await pushAppsToGitHub(state.apps, 'Inicializar apps.json vacío', true);
-        } else {
-          const parsed = JSON.parse(decodedStr);
-          applyParsedRepoPayload(parsed);
+        if (!preserveLocalPending && !state.hasUnsyncedChanges) {
+          const decodedStr = data.content ? base64ToUtf8(data.content).trim() : '';
+          if (!decodedStr) {
+            state.apps = [...DEFAULT_APPS];
+            await pushAppsToGitHub(state.apps, 'Inicializar apps.json vacío', true);
+          } else {
+            const parsed = JSON.parse(decodedStr);
+            applyParsedRepoPayload(parsed);
+          }
+          localStorage.setItem(STORAGE_KEYS.APPS_CACHE, JSON.stringify(state.apps));
+          setUnsyncedChanges(false);
         }
 
-        localStorage.setItem(STORAGE_KEYS.APPS_CACHE, JSON.stringify(state.apps));
-        if (!silent) showToast('Sincronizado con GitHub (apps.json).', 'success');
+        if (!silent && !preserveLocalPending) {
+          showToast('Sincronizado con GitHub (apps.json).', 'success');
+        }
         renderGrid();
         return true;
       } catch (error) {
@@ -1069,8 +1162,7 @@
         renderGrid();
         return false;
       } finally {
-        if (syncIcon) syncIcon.classList.remove('animate-spin');
-        updateGithubStatusUI();
+        setSyncingState(false);
       }
     }
 
@@ -1078,14 +1170,19 @@
      * Guarda las aplicaciones y la personalización en apps.json dentro del repositorio GitHub
      */
     async function pushAppsToGitHub(newAppsArray, commitMessage = 'Actualizar apps.json desde Hub Apps', silent = false) {
+      state.apps = newAppsArray;
+      localStorage.setItem(STORAGE_KEYS.APPS_CACHE, JSON.stringify(state.apps));
+      localStorage.setItem(STORAGE_KEYS.SETTINGS_CACHE, JSON.stringify(state.settings));
+      renderGrid();
+
       if (!isGithubConfigured()) {
-        showToast('Configura tu PAT de GitHub primero para guardar cambios.', 'warning');
+        setUnsyncedChanges(true);
+        showToast('Guardado localmente. Configura tu PAT para subirlo a GitHub.', 'warning');
         openGithubModal();
         return false;
       }
 
-      const syncIcon = document.getElementById('syncIcon');
-      if (syncIcon) syncIcon.classList.add('animate-spin');
+      setSyncingState(true);
 
       try {
         const repoDocument = {
@@ -1117,7 +1214,7 @@
         });
 
         if (response.status === 409) {
-          await fetchAppsFromGitHub(true);
+          await fetchAppsFromGitHub(true, true);
           return await pushAppsToGitHub(newAppsArray, commitMessage, silent);
         }
 
@@ -1131,25 +1228,22 @@
           state.fileSha = result.content.sha;
         }
 
-        state.apps = newAppsArray;
-        localStorage.setItem(STORAGE_KEYS.APPS_CACHE, JSON.stringify(state.apps));
-        localStorage.setItem(STORAGE_KEYS.SETTINGS_CACHE, JSON.stringify(state.settings));
         document.getElementById('ghPermissionAlert').classList.add('hidden');
-        renderGrid();
+        setUnsyncedChanges(false);
         return true;
       } catch (error) {
         console.error('Error guardando apps.json:', error);
+        setUnsyncedChanges(true);
         if (error.message.includes('Resource not accessible by personal access token')) {
           document.getElementById('ghPermissionAlert').classList.remove('hidden');
           openGithubModal();
           showToast('Permisos insuficientes en el PAT: activa "Contents: Read and write".', 'error');
         } else {
-          showToast(`Error al guardar en GitHub: ${error.message}`, 'error');
+          showToast(`No se pudo subir a GitHub: ${error.message}`, 'error');
         }
         return false;
       } finally {
-        if (syncIcon) syncIcon.classList.remove('animate-spin');
-        updateGithubStatusUI();
+        setSyncingState(false);
       }
     }
 
@@ -1384,6 +1478,10 @@
         if (savedSettings) {
           state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
         }
+
+        if (localStorage.getItem(STORAGE_KEYS.UNSYNCED_FLAG) === '1') {
+          state.hasUnsyncedChanges = true;
+        }
       } catch (e) {}
 
       applySiteTextsAndTheme();
@@ -1399,7 +1497,23 @@
       document.getElementById('btnEditMode').addEventListener('click', () => toggleEditMode());
       document.getElementById('btnOpenGithubModal').addEventListener('click', openGithubModal);
       document.getElementById('btnHeaderAddApp').addEventListener('click', triggerAddAppModal);
-      document.getElementById('btnSyncNow').addEventListener('click', () => fetchAppsFromGitHub(false));
+      document.getElementById('btnSyncNow').addEventListener('click', async () => {
+        if (state.isSyncing) return;
+        if (state.hasUnsyncedChanges) {
+          if (!isGithubConfigured()) {
+            showToast('Conecta tu PAT de GitHub para guardar los cambios pendientes en apps.json.', 'warning');
+            openGithubModal();
+            return;
+          }
+          await fetchAppsFromGitHub(true, true);
+          const ok = await pushAppsToGitHub(state.apps, 'Sincronizar cambios locales en Hub Apps', false);
+          if (ok) {
+            showToast('Cambios locales sincronizados con GitHub (apps.json).', 'success');
+          }
+        } else {
+          await fetchAppsFromGitHub(false);
+        }
+      });
 
       // 4. Búsqueda en tiempo real
       document.getElementById('searchInput').addEventListener('input', (e) => {
@@ -1483,8 +1597,9 @@
             showToast('Personalización guardada y sincronizada en GitHub.', 'success');
           }
         } else {
+          setUnsyncedChanges(true);
           closeModal('customizeModal');
-          showToast('Personalización guardada en este navegador.', 'success');
+          showToast('Personalización aplicada localmente (conecta GitHub para guardarla en la BD).', 'warning');
         }
       });
 
@@ -1502,9 +1617,18 @@
         localStorage.setItem(STORAGE_KEYS.GH_CONFIG, JSON.stringify(state.config));
         updateGithubStatusUI();
 
-        const ok = await fetchAppsFromGitHub(false);
-        if (ok) {
-          closeModal('githubModal');
+        if (state.hasUnsyncedChanges) {
+          await fetchAppsFromGitHub(true, true);
+          const pushed = await pushAppsToGitHub(state.apps, 'Sincronizar cambios pendientes en Hub Apps', false);
+          if (pushed) {
+            closeModal('githubModal');
+            showToast('Conectado y cambios pendientes guardados en apps.json.', 'success');
+          }
+        } else {
+          const ok = await fetchAppsFromGitHub(false);
+          if (ok) {
+            closeModal('githubModal');
+          }
         }
       });
 
