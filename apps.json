@@ -1,27 +1,36 @@
-[
-  {
-    "nombre": "Árboles Castro",
-    "url": "https://fotovideorostik.github.io/arboles-castro/",
-    "icono": "🌳"
+{
+  "settings": {
+    "headerTitle": "Hub Apps",
+    "headerSubtitle": "fotovideorostik.github.io/hub-apps • Lanzador centralizado",
+    "sectionTitle": "Mis Herramientas",
+    "sectionSubtitle": "Acceso rápido a tus aplicaciones web desplegadas en GitHub Pages.",
+    "accentId": "orange"
   },
-  {
-    "nombre": "App Dado",
-    "url": "https://fotovideorostik.github.io/app-dado/",
-    "icono": "🎲"
-  },
-  {
-    "nombre": "Fruta Temporada",
-    "url": "https://fotovideorostik.github.io/Fruta-Temporada/",
-    "icono": "🍎"
-  },
-  {
-    "nombre": "Agenda Grabación",
-    "url": "https://fotovideorostik.github.io/agenda-edicion-grabacion/",
-    "icono": "📅"
-  },
-  {
-    "nombre": "Análisis Reels",
-    "url": "https://fotovideorostik.github.io/herramienta-analisis-reels/",
-    "icono": "🎬"
-  }
-]
+  "apps": [
+    {
+      "nombre": "Árboles Castro",
+      "url": "https://fotovideorostik.github.io/arboles-castro/",
+      "icono": "🌳"
+    },
+    {
+      "nombre": "App Dado",
+      "url": "https://fotovideorostik.github.io/app-dado/",
+      "icono": "🎲"
+    },
+    {
+      "nombre": "Fruta Temporada",
+      "url": "https://fotovideorostik.github.io/Fruta-Temporada/",
+      "icono": "🍎"
+    },
+    {
+      "nombre": "Agenda Grabación",
+      "url": "https://fotovideorostik.github.io/agenda-edicion-grabacion/",
+      "icono": "📅"
+    },
+    {
+      "nombre": "Análisis Reels SIT Granollers",
+      "url": "https://fotovideorostik.github.io/herramienta-analisis-reels/",
+      "icono": "🎬"
+    }
+  ]
+}
