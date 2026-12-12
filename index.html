@@ -191,6 +191,12 @@
       background-color: rgba(var(--accent-rgb), 0.12) !important;
       color: var(--accent) !important;
     }
+
+    /* Estilo wireframe monocromo opcional para emoticonos */
+    .emoji-wireframe-style {
+      filter: grayscale(1) contrast(1.4) brightness(1.08);
+      text-shadow: 0 0 1px rgba(var(--accent-rgb), 0.75);
+    }
   </style>
 </head>
 <body class="bg-studio-lightBg text-stone-900 dark:bg-studio-darkBg dark:text-stone-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200 pb-24">
@@ -382,7 +388,7 @@
   <!-- MODAL 1: AÑADIR O EDITAR HERRAMIENTA (WEBAPP)                         -->
   <!-- ===================================================================== -->
   <div id="addAppModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5">
+    <div class="bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="p-2 rounded-xl accent-soft-bg accent-text">
@@ -411,22 +417,97 @@
             class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder accent-focus" />
         </div>
 
-        <div>
-          <label for="inputAppIcon" class="block text-xs font-semibold mb-1.5">Icono (Emoji)</label>
-          <div class="flex items-start gap-2.5">
-            <input id="inputAppIcon" type="text" required maxlength="4" placeholder="🚀"
-              class="w-16 h-12 text-center text-2xl px-2 py-2 rounded-xl bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder accent-focus shrink-0" />
-            <div class="flex flex-wrap gap-1.5 flex-1">
-              <button type="button" onclick="pickEmoji('🎬')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">🎬</button>
-              <button type="button" onclick="pickEmoji('🛠️')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">🛠️</button>
-              <button type="button" onclick="pickEmoji('📊')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">📊</button>
-              <button type="button" onclick="pickEmoji('📷')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">📷</button>
-              <button type="button" onclick="pickEmoji('⚡')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">⚡</button>
-              <button type="button" onclick="pickEmoji('🌳')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">🌳</button>
-              <button type="button" onclick="pickEmoji('🎲')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">🎲</button>
-              <button type="button" onclick="pickEmoji('🍎')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">🍎</button>
-              <button type="button" onclick="pickEmoji('📅')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">📅</button>
-              <button type="button" onclick="pickEmoji('🚀')" class="p-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell hover:scale-110 transition-transform text-base">🚀</button>
+        <!-- Selector de Icono: Wireframe 3D/Geométrico, Emoji Libre o Imagen en GitHub Pages -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-semibold">Icono o Imagen</label>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-stone-400">Vista previa:</span>
+              <div id="iconLivePreview" class="w-9 h-9 rounded-xl accent-soft-bg border accent-soft-border flex items-center justify-center overflow-hidden">
+                <!-- Vista previa dinámica -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Pestañas de tipo de icono -->
+          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-studio-lightWell/80 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder">
+            <button type="button" data-icon-tab="wireframe" onclick="switchIconMode('wireframe')"
+              class="icon-mode-tab py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+              <i data-lucide="box" class="w-3.5 h-3.5"></i>
+              <span>Wireframe</span>
+            </button>
+            <button type="button" data-icon-tab="emoji" onclick="switchIconMode('emoji')"
+              class="icon-mode-tab py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+              <i data-lucide="smile" class="w-3.5 h-3.5"></i>
+              <span>Emoji</span>
+            </button>
+            <button type="button" data-icon-tab="image" onclick="switchIconMode('image')"
+              class="icon-mode-tab py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+              <i data-lucide="image" class="w-3.5 h-3.5"></i>
+              <span>Imagen</span>
+            </button>
+          </div>
+
+          <!-- PANEL A: Iconos Geométricos Wireframe -->
+          <div id="panelIconWireframe" class="space-y-2 p-3 rounded-2xl bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder">
+            <div id="wireframeIconsGrid" class="grid grid-cols-6 gap-1.5 max-h-40 overflow-y-auto pr-0.5">
+              <!-- Renderizado por JS -->
+            </div>
+            <p class="text-[11px] text-stone-500 dark:text-stone-400">
+              Iconos vectoriales wireframe adaptables automáticamente al color de acento activo.
+            </p>
+          </div>
+
+          <!-- PANEL B: Emoticono Libre + Opción Estilo Wireframe -->
+          <div id="panelIconEmoji" class="hidden space-y-2.5 p-3 rounded-2xl bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder">
+            <div class="flex items-center gap-2.5">
+              <input id="inputAppEmoji" type="text" maxlength="8" placeholder="😀"
+                class="w-16 h-12 text-center text-2xl px-2 py-2 rounded-xl bg-white dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder accent-focus shrink-0" />
+              <div class="flex-1 text-xs text-stone-600 dark:text-stone-300 leading-snug">
+                Escribe o pega <strong>cualquier emoticono</strong> desde tu teclado (<kbd class="px-1 py-0.5 rounded bg-stone-200 dark:bg-stone-800 text-[10px]">Win + .</kbd> o móvil).
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="pickEmoji('🎬')" class="p-1.5 rounded-xl bg-white dark:bg-studio-darkCard hover:scale-110 transition-transform text-base">🎬</button>
+              <button type="button" onclick="pickEmoji('🛠️')" class="p-1.5 rounded-xl bg-white dark:bg-studio-darkCard hover:scale-110 transition-transform text-base">🛠️</button>
+              <button type="button" onclick="pickEmoji('📊')" class="p-1.5 rounded-xl bg-white dark:bg-studio-darkCard hover:scale-110 transition-transform text-base">📊</button>
+              <button type="button" onclick="pickEmoji('📷')" class="p-1.5 rounded-xl bg-white dark:bg-studio-darkCard hover:scale-110 transition-transform text-base">📷</button>
+              <button type="button" onclick="pickEmoji('⚡')" class="p-1.5 rounded-xl bg-white dark:bg-studio-darkCard hover:scale-110 transition-transform text-base">⚡</button>
+              <button type="button" onclick="pickEmoji('🌳')" class="p-1.5 rounded-xl bg-white dark:bg-studio-darkCard hover:scale-110 transition-transform text-base">🌳</button>
+              <button type="button" onclick="pickEmoji('🎲')" class="p-1.5 rounded-xl bg-white dark:bg-studio-darkCard hover:scale-110 transition-transform text-base">🎲</button>
+              <button type="button" onclick="pickEmoji('🍎')" class="p-1.5 rounded-xl bg-white dark:bg-studio-darkCard hover:scale-110 transition-transform text-base">🍎</button>
+              <button type="button" onclick="pickEmoji('📅')" class="p-1.5 rounded-xl bg-white dark:bg-studio-darkCard hover:scale-110 transition-transform text-base">📅</button>
+              <button type="button" onclick="pickEmoji('🚀')" class="p-1.5 rounded-xl bg-white dark:bg-studio-darkCard hover:scale-110 transition-transform text-base">🚀</button>
+            </div>
+
+            <label class="flex items-center gap-2 pt-1 cursor-pointer select-none">
+              <input id="inputEmojiWireframe" type="checkbox" checked class="w-4 h-4 rounded accent-[#ff7b00]" />
+              <span class="text-xs font-medium text-stone-700 dark:text-stone-200">Aplicar estilo wireframe monocromo al emoticono</span>
+            </label>
+          </div>
+
+          <!-- PANEL C: Subir Imagen al Repositorio de GitHub Pages -->
+          <div id="panelIconImage" class="hidden space-y-2.5 p-3 rounded-2xl bg-studio-lightWell/50 dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder">
+            <div id="imageDropArea" class="border-2 border-dashed border-stone-300 dark:border-stone-700 rounded-xl p-4 text-center cursor-pointer hover:opacity-90 transition-all bg-white/60 dark:bg-studio-darkCard/60">
+              <input id="inputAppImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" class="hidden" />
+              <div class="flex flex-col items-center gap-1.5">
+                <i data-lucide="upload-cloud" class="w-6 h-6 accent-text"></i>
+                <p id="imageFileLabel" class="text-xs font-semibold text-stone-800 dark:text-stone-200">
+                  Seleccionar o arrastrar imagen (PNG, JPG, WEBP, SVG)
+                </p>
+                <p class="text-[11px] text-stone-500 dark:text-stone-400">
+                  Se subirá a <code class="font-mono">assets/icons/</code> en tu repositorio de GitHub Pages
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <label for="inputAppImageUrl" class="block text-[11px] font-medium text-stone-500 dark:text-stone-400 mb-1">
+                O pega una ruta / URL de imagen existente:
+              </label>
+              <input id="inputAppImageUrl" type="text" placeholder="assets/icons/mi-icono.png o https://..."
+                class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder accent-focus" />
             </div>
           </div>
         </div>
@@ -696,6 +777,34 @@
       { nombre: 'Agenda Grabación', url: 'https://fotovideorostik.github.io/agenda-edicion-grabacion/', icono: '📅' }
     ];
 
+    // Catálogo de iconos geométricos Wireframe (SVG de línea fina)
+    const WIREFRAME_ICONS = [
+      { id: 'cube-3d', label: 'Cubo 3D', svg: '<polygon points="12,2 20,6.5 20,17.5 12,22 4,17.5 4,6.5"/><path d="M4 6.5L12 11l8-4.5M12 11v11"/><path d="M12 2v9M12 11L4 15.5M12 11l8 4.5" stroke-opacity="0.35" stroke-dasharray="2 2"/>' },
+      { id: 'clapper', label: 'Reels / Vídeo', svg: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4l2 5M14 4l2 5"/><polygon points="10,12 15,14.5 10,17"/>' },
+      { id: 'camera', label: 'Cámara', svg: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/>' },
+      { id: 'chart', label: 'Analítica', svg: '<path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="7" rx="0.5"/><rect x="12.5" y="7" width="3" height="11" rx="0.5"/><rect x="18" y="4" width="3" height="14" rx="0.5"/>' },
+      { id: 'calendar', label: 'Agenda', svg: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>' },
+      { id: 'dice', label: 'Dado 3D', svg: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/>' },
+      { id: 'tree', label: 'Árboles', svg: '<path d="M12 3l6 7h-3l4 6H5l4-6H6l6-7z"/><path d="M12 16v5M9 21h6"/>' },
+      { id: 'apple', label: 'Fruta', svg: '<path d="M12 6c-3.5-1.5-7 1-7 5.5C5 16 8.5 20 12 20s7-4 7-8.5C19 7 15.5 4.5 12 6z"/><path d="M12 6c0-2 1.5-3.5 3.5-3.5"/>' },
+      { id: 'rocket', label: 'Lanzador', svg: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><circle cx="15" cy="9" r="1.5"/>' },
+      { id: 'globe', label: 'Web', svg: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>' },
+      { id: 'layers', label: 'Capas', svg: '<polygon points="12,2 2,7 12,12 22,7"/><polyline points="2,12 12,17 22,12"/><polyline points="2,17 12,22 22,17"/>' },
+      { id: 'sliders', label: 'Ajustes', svg: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><circle cx="4" cy="12" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="20" cy="14" r="2"/>' },
+      { id: 'terminal', label: 'Consola', svg: '<rect x="3" y="4" width="18" height="16" rx="2"/><polyline points="7,10 10,13 7,16"/><line x1="12" y1="16" x2="17" y2="16"/>' },
+      { id: 'code', label: 'Código', svg: '<polyline points="16,18 22,12 16,6"/><polyline points="8,6 2,12 8,18"/><line x1="14" y1="4" x2="10" y2="20"/>' },
+      { id: 'bolt', label: 'Rápido', svg: '<polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/>' },
+      { id: 'compass', label: 'Explorar', svg: '<circle cx="12" cy="12" r="9"/><polygon points="16.24,7.76 14.12,14.12 7.76,16.24 9.88,9.88"/>' },
+      { id: 'folder', label: 'Archivos', svg: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>' },
+      { id: 'music', label: 'Audio', svg: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>' },
+      { id: 'palette', label: 'Diseño', svg: '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="9.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="9.5" r="1"/><circle cx="8.5" cy="14" r="1"/>' },
+      { id: 'shield', label: 'Seguridad', svg: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9,12 11,14 15,10"/>' },
+      { id: 'pin', label: 'Mapa', svg: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>' },
+      { id: 'cpu', label: 'IA / Motor', svg: '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>' },
+      { id: 'sparkles', label: 'Magia', svg: '<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>' },
+      { id: 'link', label: 'Enlace', svg: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>' }
+    ];
+
     // Estado Reactivo Global
     const state = {
       config: {
@@ -712,6 +821,11 @@
       hasUnsyncedChanges: false,
       isEditMode: false,
       editingAppIndex: null,
+      iconMode: 'wireframe', // 'wireframe' | 'emoji' | 'image'
+      selectedWireframeId: 'cube-3d',
+      pendingImageFile: null,
+      pendingImagePreviewUrl: '',
+      currentImagePath: '',
       draftAccentId: 'orange',
       searchQuery: ''
     };
@@ -947,6 +1061,291 @@
         el.classList.add('hidden');
         el.classList.remove('flex');
       }
+      if (id === 'customizeModal') {
+        applyAccentColor(state.settings.accentId || DEFAULT_SETTINGS.accentId);
+      }
+    }
+
+    // =========================================================================
+    // GESTIÓN DE ICONOS WIREFRAME, EMOTICONOS E IMÁGENES EN GITHUB PAGES
+    // =========================================================================
+
+    function getRawGithubAssetUrl(repoRelativePath) {
+      const clean = String(repoRelativePath || '').replace(/^\/+/, '');
+      const owner = state.config.owner || PERMANENT_REPO.owner;
+      const repo = state.config.repo || PERMANENT_REPO.repo;
+      const branch = state.config.branch || PERMANENT_REPO.branch;
+      return `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${clean}`;
+    }
+
+    function handleIconImgError(imgEl, fallbackUrl) {
+      if (fallbackUrl && imgEl.dataset.fallbackTried !== '1') {
+        imgEl.dataset.fallbackTried = '1';
+        imgEl.src = fallbackUrl;
+        return;
+      }
+      imgEl.style.display = 'none';
+      const parent = imgEl.parentElement;
+      if (parent && !parent.querySelector('.img-fallback-glyph')) {
+        const span = document.createElement('span');
+        span.className = 'img-fallback-glyph text-xl';
+        span.textContent = '🖼️';
+        parent.appendChild(span);
+      }
+    }
+
+    function resolveAppIconMeta(app) {
+      const rawIcon = (app && app.icono ? String(app.icono) : '').trim();
+      const explicitType = app && app.iconoTipo ? app.iconoTipo : '';
+
+      if (explicitType === 'wireframe' || rawIcon.startsWith('wireframe:')) {
+        const wfId = rawIcon.replace(/^wireframe:/, '') || 'cube-3d';
+        return { type: 'wireframe', value: wfId, wireframeEmoji: false };
+      }
+
+      if (
+        explicitType === 'image' ||
+        rawIcon.startsWith('http://') ||
+        rawIcon.startsWith('https://') ||
+        rawIcon.startsWith('data:image/') ||
+        rawIcon.startsWith('assets/')
+      ) {
+        return { type: 'image', value: rawIcon, wireframeEmoji: false };
+      }
+
+      return {
+        type: 'emoji',
+        value: rawIcon || '🔗',
+        wireframeEmoji: Boolean(app && app.iconoWireframeFilter)
+      };
+    }
+
+    function renderAppIconHtml(app, isPreview = false) {
+      const meta = resolveAppIconMeta(app);
+
+      if (meta.type === 'wireframe') {
+        const wf = WIREFRAME_ICONS.find((item) => item.id === meta.value) || WIREFRAME_ICONS[0];
+        const sizeCls = isPreview ? 'w-5 h-5' : 'w-6 h-6 sm:w-7 sm:h-7';
+        return `
+          <svg class="${sizeCls} accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            ${wf.svg}
+          </svg>
+        `;
+      }
+
+      if (meta.type === 'image') {
+        const src = meta.value;
+        const isRepoRelative = !src.startsWith('http://') && !src.startsWith('https://') && !src.startsWith('data:');
+        const fallbackUrl = isRepoRelative ? escapeHtml(getRawGithubAssetUrl(src)) : '';
+        return `
+          <img src="${escapeHtml(src)}"
+            alt="${escapeHtml((app && app.nombre) || 'Icono')}"
+            onerror="handleIconImgError(this, '${fallbackUrl}')"
+            class="w-full h-full object-cover" />
+        `;
+      }
+
+      const wfClass = meta.wireframeEmoji ? 'emoji-wireframe-style' : '';
+      const textSize = isPreview ? 'text-xl' : 'text-2xl sm:text-3xl';
+      return `<span class="${textSize} leading-none ${wfClass}">${escapeHtml(meta.value)}</span>`;
+    }
+
+    function renderWireframePickerGrid() {
+      const grid = document.getElementById('wireframeIconsGrid');
+      if (!grid) return;
+
+      grid.innerHTML = WIREFRAME_ICONS.map((item) => {
+        const isSelected = state.selectedWireframeId === item.id;
+        return `
+          <button type="button"
+            onclick="selectWireframeIcon('${item.id}')"
+            class="aspect-square rounded-xl border flex flex-col items-center justify-center p-1.5 transition-all ${
+              isSelected
+                ? 'accent-soft-bg border-stone-900 dark:border-white scale-105 shadow-sm'
+                : 'bg-white/70 dark:bg-studio-darkCard/80 border-transparent hover:border-stone-300 dark:hover:border-stone-700'
+            }"
+            title="${escapeHtml(item.label)}">
+            <svg class="w-5 h-5 ${isSelected ? 'accent-text' : 'text-stone-600 dark:text-stone-300'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              ${item.svg}
+            </svg>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateIconLivePreview() {
+      const previewBox = document.getElementById('iconLivePreview');
+      if (!previewBox) return;
+
+      let previewApp = { nombre: 'Vista previa' };
+      if (state.iconMode === 'wireframe') {
+        previewApp = { iconoTipo: 'wireframe', icono: `wireframe:${state.selectedWireframeId}` };
+      } else if (state.iconMode === 'emoji') {
+        const emojiVal = document.getElementById('inputAppEmoji').value.trim() || '😀';
+        const useWf = document.getElementById('inputEmojiWireframe').checked;
+        previewApp = { iconoTipo: 'emoji', icono: emojiVal, iconoWireframeFilter: useWf };
+      } else if (state.iconMode === 'image') {
+        const manualUrl = document.getElementById('inputAppImageUrl').value.trim();
+        const imgSrc = state.pendingImagePreviewUrl || manualUrl || state.currentImagePath;
+        if (imgSrc) {
+          previewApp = { iconoTipo: 'image', icono: imgSrc };
+        } else {
+          previewBox.innerHTML = '<i data-lucide="image" class="w-4 h-4 text-stone-400"></i>';
+          lucide.createIcons({ nodes: [previewBox] });
+          return;
+        }
+      }
+
+      previewBox.innerHTML = renderAppIconHtml(previewApp, true);
+    }
+
+    function switchIconMode(mode) {
+      state.iconMode = mode;
+
+      document.querySelectorAll('.icon-mode-tab').forEach((btn) => {
+        const active = btn.dataset.iconTab === mode;
+        btn.className = active
+          ? 'icon-mode-tab py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 accent-bg shadow-sm'
+          : 'icon-mode-tab py-1.5 px-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200';
+      });
+
+      document.getElementById('panelIconWireframe').classList.toggle('hidden', mode !== 'wireframe');
+      document.getElementById('panelIconEmoji').classList.toggle('hidden', mode !== 'emoji');
+      document.getElementById('panelIconImage').classList.toggle('hidden', mode !== 'image');
+
+      if (mode === 'wireframe') {
+        renderWireframePickerGrid();
+      }
+      updateIconLivePreview();
+    }
+
+    function selectWireframeIcon(id) {
+      state.selectedWireframeId = id;
+      renderWireframePickerGrid();
+      updateIconLivePreview();
+    }
+
+    function handleImageFileSelected(file) {
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Selecciona un archivo de imagen válido (PNG, JPG, WEBP, SVG).', 'error');
+        return;
+      }
+      if (file.size > 4 * 1024 * 1024) {
+        showToast('La imagen supera el máximo de 4 MB.', 'error');
+        return;
+      }
+
+      if (state.pendingImagePreviewUrl) {
+        URL.revokeObjectURL(state.pendingImagePreviewUrl);
+      }
+
+      state.pendingImageFile = file;
+      state.pendingImagePreviewUrl = URL.createObjectURL(file);
+      document.getElementById('imageFileLabel').textContent = `Listo para subir: ${file.name}`;
+      updateIconLivePreview();
+    }
+
+    /**
+     * Optimiza imágenes raster (PNG/JPG/WEBP) a máx. 256x256 px manteniendo transparencia
+     * y devuelve { base64, extension } listo para subir vía GitHub Contents API.
+     */
+    function prepareImagePayloadForGitHub(file) {
+      return new Promise((resolve, reject) => {
+        const isSvgOrGif = file.type === 'image/svg+xml' || file.type === 'image/gif';
+
+        if (isSvgOrGif) {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const dataUrl = String(reader.result || '');
+            const base64 = dataUrl.split(',')[1] || '';
+            const ext = file.type === 'image/svg+xml' ? 'svg' : 'gif';
+            resolve({ base64, extension: ext });
+          };
+          reader.onerror = () => reject(new Error('No se pudo leer el archivo de imagen.'));
+          reader.readAsDataURL(file);
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 256;
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const outputMime = file.type === 'image/jpeg' ? 'image/jpeg' : 'image/png';
+            const ext = outputMime === 'image/jpeg' ? 'jpg' : 'png';
+            const dataUrl = canvas.toDataURL(outputMime, 0.9);
+            const base64 = dataUrl.split(',')[1] || '';
+            resolve({ base64, extension: ext });
+          };
+          img.onerror = () => reject(new Error('No se pudo procesar la imagen seleccionada.'));
+          img.src = String(reader.result || '');
+        };
+        reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /**
+     * Sube una imagen al repositorio de GitHub Pages dentro de assets/icons/
+     * y devuelve la ruta relativa resultante (ej. "assets/icons/mi-app-1734000.png").
+     */
+    async function uploadImageToGitHub(file, appName) {
+      const { base64, extension } = await prepareImagePayloadForGitHub(file);
+      const slug = (appName || 'app')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'icono';
+
+      const repoPath = `assets/icons/${slug}-${Date.now()}.${extension}`;
+      const owner = state.config.owner || PERMANENT_REPO.owner;
+      const repo = state.config.repo || PERMANENT_REPO.repo;
+      const branch = state.config.branch || PERMANENT_REPO.branch;
+
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${repoPath}`;
+      const response = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${state.config.token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          'X-GitHub-Api-Version': '2022-11-28'
+        },
+        body: JSON.stringify({
+          message: `Subir icono para ${appName || slug}`,
+          content: base64,
+          branch: branch
+        })
+      });
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.message || `Error HTTP ${response.status} subiendo imagen`);
+      }
+
+      return repoPath;
     }
 
     // =========================================================================
@@ -1284,7 +1683,7 @@
         .map((app) => {
           const safeName = escapeHtml(app.nombre);
           const safeUrl = escapeHtml(app.url);
-          const safeIcon = escapeHtml(app.icono || '🔗');
+          const iconInnerHtml = renderAppIconHtml(app, false);
 
           return `
             <div class="relative group">
@@ -1308,8 +1707,8 @@
               <a href="${safeUrl}"
                 onclick="if(state.isEditMode){ event.preventDefault(); openEditAppModal(${app.originalIndex}); }"
                 class="app-card h-full rounded-2xl bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder accent-card-hover p-3.5 sm:p-4 flex flex-col items-center justify-center text-center aspect-[1/1.12] shadow-sm active:scale-[0.95] transition-all duration-150">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl accent-soft-bg border accent-soft-border flex items-center justify-center text-2xl sm:text-3xl mb-2.5 group-hover:-translate-y-0.5 transition-transform">
-                  ${safeIcon}
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl accent-soft-bg border accent-soft-border flex items-center justify-center overflow-hidden mb-2.5 group-hover:-translate-y-0.5 transition-transform">
+                  ${iconInnerHtml}
                 </div>
                 <span class="font-montserrat font-bold text-xs sm:text-[13px] text-stone-800 dark:text-stone-100 leading-tight line-clamp-2 break-words">
                   ${safeName}
@@ -1394,9 +1793,21 @@
         return;
       }
       state.editingAppIndex = null;
+      state.pendingImageFile = null;
+      if (state.pendingImagePreviewUrl) {
+        URL.revokeObjectURL(state.pendingImagePreviewUrl);
+        state.pendingImagePreviewUrl = '';
+      }
+      state.currentImagePath = '';
+      state.selectedWireframeId = 'cube-3d';
+
       document.getElementById('appModalTitle').textContent = 'Nueva Herramienta';
       document.getElementById('appModalSubtitle').innerHTML = 'Se guardará automáticamente en <code class="font-mono">apps.json</code>';
       document.getElementById('formAddApp').reset();
+      document.getElementById('inputEmojiWireframe').checked = true;
+      document.getElementById('imageFileLabel').textContent = 'Seleccionar o arrastrar imagen (PNG, JPG, WEBP, SVG)';
+
+      switchIconMode('wireframe');
       openModal('addAppModal');
       setTimeout(() => document.getElementById('inputAppName').focus(), 60);
     }
@@ -1411,17 +1822,41 @@
       if (!app) return;
 
       state.editingAppIndex = originalIndex;
+      state.pendingImageFile = null;
+      if (state.pendingImagePreviewUrl) {
+        URL.revokeObjectURL(state.pendingImagePreviewUrl);
+        state.pendingImagePreviewUrl = '';
+      }
+
       document.getElementById('appModalTitle').textContent = 'Editar Herramienta';
-      document.getElementById('appModalSubtitle').textContent = 'Modifica el nombre, enlace o icono de este acceso';
+      document.getElementById('appModalSubtitle').textContent = 'Modifica el nombre, enlace, icono wireframe o imagen';
       document.getElementById('inputAppName').value = app.nombre || '';
       document.getElementById('inputAppUrl').value = app.url || '';
-      document.getElementById('inputAppIcon').value = app.icono || '🔗';
+      document.getElementById('imageFileLabel').textContent = 'Seleccionar o arrastrar imagen (PNG, JPG, WEBP, SVG)';
+
+      const meta = resolveAppIconMeta(app);
+      if (meta.type === 'wireframe') {
+        state.selectedWireframeId = meta.value;
+        state.currentImagePath = '';
+        switchIconMode('wireframe');
+      } else if (meta.type === 'image') {
+        state.currentImagePath = meta.value;
+        document.getElementById('inputAppImageUrl').value = meta.value;
+        switchIconMode('image');
+      } else {
+        state.currentImagePath = '';
+        document.getElementById('inputAppEmoji').value = meta.value;
+        document.getElementById('inputEmojiWireframe').checked = meta.wireframeEmoji;
+        switchIconMode('emoji');
+      }
+
       openModal('addAppModal');
       setTimeout(() => document.getElementById('inputAppName').focus(), 60);
     }
 
     function pickEmoji(emoji) {
-      document.getElementById('inputAppIcon').value = emoji;
+      document.getElementById('inputAppEmoji').value = emoji;
+      updateIconLivePreview();
     }
 
     function openGithubModal() {
@@ -1431,54 +1866,51 @@
       document.getElementById('ghPath').value = state.config.path || PERMANENT_REPO.path;
       document.getElementById('ghToken').value = state.config.token || '';
       openModal('githubModal');
+      setTimeout(() => document.getElementById('ghToken').focus(), 60);
     }
 
     function disconnectGithub() {
       state.config.token = '';
       state.fileSha = null;
       localStorage.setItem(STORAGE_KEYS.GH_CONFIG, JSON.stringify(state.config));
+      document.getElementById('ghToken').value = '';
       document.getElementById('ghPermissionAlert').classList.add('hidden');
-      if (state.isEditMode) toggleEditMode(false);
+      if (state.isEditMode) {
+        toggleEditMode(false);
+      }
       updateGithubStatusUI();
       closeModal('githubModal');
-      showToast('Token PAT eliminado de este navegador.', 'info');
+      showToast('Token de GitHub desconectado.', 'info');
     }
 
     // =========================================================================
-    // INICIALIZACIÓN Y LISTENERS DEL DOM
+    // INICIALIZACIÓN Y EVENTOS GLOBALES
     // =========================================================================
 
     document.addEventListener('DOMContentLoaded', async () => {
-      // 1. Restaurar tema guardado (oscuro por defecto)
+      // 1. Restaurar tema claro/oscuro
       const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+      const isDark = savedTheme ? savedTheme === 'dark' : true;
+      document.documentElement.classList.toggle('dark', isDark);
       const metaTheme = document.getElementById('metaThemeColor');
-      if (savedTheme === 'light') {
-        document.documentElement.classList.remove('dark');
-        if (metaTheme) metaTheme.setAttribute('content', '#f7f5f2');
-      } else {
-        document.documentElement.classList.add('dark');
-        if (metaTheme) metaTheme.setAttribute('content', '#0c0b0a');
-      }
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0c0b0a' : '#f7f5f2');
 
-      // 2. Cargar configuración de GitHub y personalización guardada
+      // 2. Restaurar configuración de GitHub, personalización y caché local
       try {
-        const savedCfg = localStorage.getItem(STORAGE_KEYS.GH_CONFIG);
-        if (savedCfg) {
-          const parsed = JSON.parse(savedCfg);
-          state.config = {
-            owner: parsed.owner || PERMANENT_REPO.owner,
-            repo: parsed.repo || PERMANENT_REPO.repo,
-            branch: parsed.branch || PERMANENT_REPO.branch,
-            path: parsed.path || PERMANENT_REPO.path,
-            token: parsed.token || ''
-          };
+        const savedGh = localStorage.getItem(STORAGE_KEYS.GH_CONFIG);
+        if (savedGh) {
+          state.config = { ...state.config, ...JSON.parse(savedGh) };
         }
+      } catch (e) {}
 
+      try {
         const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS_CACHE);
         if (savedSettings) {
           state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
         }
+      } catch (e) {}
 
+      try {
         if (localStorage.getItem(STORAGE_KEYS.UNSYNCED_FLAG) === '1') {
           state.hasUnsyncedChanges = true;
         }
@@ -1486,48 +1918,91 @@
 
       applySiteTextsAndTheme();
 
-      // 3. Listeners de botones superiores
-      document.getElementById('btnToggleTheme').addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
-        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0c0b0a' : '#f7f5f2');
-      });
-
+      // 3. Eventos de la barra superior y navegación
       document.getElementById('btnOpenCustomizeModal').addEventListener('click', openCustomizeModal);
       document.getElementById('btnEditMode').addEventListener('click', () => toggleEditMode());
       document.getElementById('btnOpenGithubModal').addEventListener('click', openGithubModal);
       document.getElementById('btnHeaderAddApp').addEventListener('click', triggerAddAppModal);
+
       document.getElementById('btnSyncNow').addEventListener('click', async () => {
         if (state.isSyncing) return;
-        if (state.hasUnsyncedChanges) {
-          if (!isGithubConfigured()) {
-            showToast('Conecta tu PAT de GitHub para guardar los cambios pendientes en apps.json.', 'warning');
-            openGithubModal();
-            return;
-          }
+        if (state.hasUnsyncedChanges && isGithubConfigured()) {
           await fetchAppsFromGitHub(true, true);
-          const ok = await pushAppsToGitHub(state.apps, 'Sincronizar cambios locales en Hub Apps', false);
+          const ok = await pushAppsToGitHub(state.apps, 'Sincronizar cambios pendientes en Hub Apps', false);
           if (ok) {
-            showToast('Cambios locales sincronizados con GitHub (apps.json).', 'success');
+            showToast('Cambios pendientes sincronizados con GitHub.', 'success');
           }
         } else {
           await fetchAppsFromGitHub(false);
         }
       });
 
-      // 4. Búsqueda en tiempo real
+      document.getElementById('btnToggleTheme').addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', nextDark);
+        localStorage.setItem(STORAGE_KEYS.THEME, nextDark ? 'dark' : 'light');
+        const meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', nextDark ? '#0c0b0a' : '#f7f5f2');
+      });
+
+      // Cerrar modales al hacer clic fuera o pulsar Escape
+      ['addAppModal', 'customizeModal', 'githubModal'].forEach((modalId) => {
+        const modalEl = document.getElementById(modalId);
+        if (modalEl) {
+          modalEl.addEventListener('click', (e) => {
+            if (e.target === modalEl) closeModal(modalId);
+          });
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ['addAppModal', 'customizeModal', 'githubModal'].forEach(closeModal);
+        }
+      });
+
+      // 4. Búsqueda en tiempo real y listeners del selector de iconos/imágenes
       document.getElementById('searchInput').addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
         renderGrid();
       });
 
-      // 5. Formulario: Añadir o Editar WebApp
+      document.getElementById('inputAppEmoji').addEventListener('input', updateIconLivePreview);
+      document.getElementById('inputEmojiWireframe').addEventListener('change', updateIconLivePreview);
+      document.getElementById('inputAppImageUrl').addEventListener('input', () => {
+        state.pendingImageFile = null;
+        updateIconLivePreview();
+      });
+
+      const imageDropArea = document.getElementById('imageDropArea');
+      const inputAppImageFile = document.getElementById('inputAppImageFile');
+      imageDropArea.addEventListener('click', () => inputAppImageFile.click());
+      inputAppImageFile.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleImageFileSelected(e.target.files[0]);
+        }
+      });
+      imageDropArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        imageDropArea.classList.add('accent-soft-bg');
+      });
+      imageDropArea.addEventListener('dragleave', () => {
+        imageDropArea.classList.remove('accent-soft-bg');
+      });
+      imageDropArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        imageDropArea.classList.remove('accent-soft-bg');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleImageFileSelected(e.dataTransfer.files[0]);
+        }
+      });
+
+      // 5. Formulario: Añadir o Editar WebApp (con soporte Wireframe, Emoji e Imagen en GitHub)
       document.getElementById('formAddApp').addEventListener('submit', async (e) => {
         e.preventDefault();
         const btnSave = document.getElementById('btnSaveApp');
         const nombre = document.getElementById('inputAppName').value.trim();
         let url = document.getElementById('inputAppUrl').value.trim();
-        const icono = document.getElementById('inputAppIcon').value.trim() || '🔗';
 
         if (!url.startsWith('http://') && !url.startsWith('https://')) {
           url = 'https://' + url;
@@ -1536,36 +2011,69 @@
         btnSave.disabled = true;
         btnSave.innerHTML = '<span>Guardando...</span>';
 
-        const editIdx = state.editingAppIndex;
+        try {
+          const newAppPayload = { nombre, url };
 
-        if (isGithubConfigured()) {
-          await fetchAppsFromGitHub(true);
-        }
+          if (state.iconMode === 'wireframe') {
+            newAppPayload.iconoTipo = 'wireframe';
+            newAppPayload.icono = `wireframe:${state.selectedWireframeId || 'cube-3d'}`;
+          } else if (state.iconMode === 'emoji') {
+            const emojiVal = document.getElementById('inputAppEmoji').value.trim() || '🔗';
+            const useWf = document.getElementById('inputEmojiWireframe').checked;
+            newAppPayload.iconoTipo = 'emoji';
+            newAppPayload.icono = emojiVal;
+            if (useWf) {
+              newAppPayload.iconoWireframeFilter = true;
+            }
+          } else if (state.iconMode === 'image') {
+            let finalImagePath = document.getElementById('inputAppImageUrl').value.trim() || state.currentImagePath;
+            if (state.pendingImageFile) {
+              btnSave.innerHTML = '<span>Subiendo imagen...</span>';
+              finalImagePath = await uploadImageToGitHub(state.pendingImageFile, nombre);
+            }
+            if (!finalImagePath) {
+              showToast('Selecciona una imagen o pega una URL válida.', 'warning');
+              return;
+            }
+            newAppPayload.iconoTipo = 'image';
+            newAppPayload.icono = finalImagePath;
+          }
 
-        let updatedList;
-        let commitMsg;
-        let toastMsg;
+          const editIdx = state.editingAppIndex;
 
-        if (editIdx !== null && state.apps[editIdx]) {
-          updatedList = state.apps.map((item, idx) => (idx === editIdx ? { nombre, url, icono } : item));
-          commitMsg = `Editar herramienta: ${nombre}`;
-          toastMsg = `"${nombre}" actualizada en GitHub.`;
-        } else {
-          updatedList = [...state.apps, { nombre, url, icono }];
-          commitMsg = `Añadir herramienta: ${nombre}`;
-          toastMsg = `"${nombre}" guardada en GitHub.`;
-        }
+          if (isGithubConfigured()) {
+            await fetchAppsFromGitHub(true, true);
+          }
 
-        const ok = await pushAppsToGitHub(updatedList, commitMsg, false);
+          let updatedList;
+          let commitMsg;
+          let toastMsg;
 
-        btnSave.disabled = false;
-        btnSave.innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>Guardar en GitHub</span>';
-        lucide.createIcons({ nodes: [btnSave] });
+          if (editIdx !== null && state.apps[editIdx]) {
+            updatedList = state.apps.map((item, idx) => (idx === editIdx ? newAppPayload : item));
+            commitMsg = `Editar herramienta: ${nombre}`;
+            toastMsg = `"${nombre}" actualizada en GitHub.`;
+          } else {
+            updatedList = [...state.apps, newAppPayload];
+            commitMsg = `Añadir herramienta: ${nombre}`;
+            toastMsg = `"${nombre}" guardada en GitHub.`;
+          }
 
-        if (ok) {
-          state.editingAppIndex = null;
-          closeModal('addAppModal');
-          showToast(toastMsg, 'success');
+          const ok = await pushAppsToGitHub(updatedList, commitMsg, false);
+
+          if (ok) {
+            state.editingAppIndex = null;
+            state.pendingImageFile = null;
+            closeModal('addAppModal');
+            showToast(toastMsg, 'success');
+          }
+        } catch (err) {
+          console.error('Error guardando herramienta:', err);
+          showToast(`Error al guardar: ${err.message}`, 'error');
+        } finally {
+          btnSave.disabled = false;
+          btnSave.innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>Guardar en GitHub</span>';
+          lucide.createIcons({ nodes: [btnSave] });
         }
       });
 
